@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en-IN"><head><meta charset="utf-8">
+<title>10Vijunction</title>
+<meta name="claude:search" content="A free, compact career guidance website for Class 10 students in India. A glowing 3D career tree grows one level at a time from Class 10 to Arts, Commerce, Biology or Maths, then a degree such as BA, a subject, a master's such as MA, and careers. It also has an interest picker, exam dates, an enquiry form and a searchable Jobs page with 10th-pass vacancies. Dark, plain background with neon colours.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tilt+Neon&family=Mukta:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#080b1f;--ink:#eef4ff;--soft:#b0bbe2;--sky:#10173f;--line:#2c3672;--hot:#ff5cab;--sun:#c8ff3d;--cy:#35e4ff;--card:#0d1333}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Mukta,"Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Tilt Neon",Mukta,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,40px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:22px}
+p{margin:0;max-width:66ch}a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(24px,3vw,40px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.lead{color:var(--soft);margin:10px 0 24px}
+button{font:600 16px/1.2 Mukta,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--cy);border-radius:999px;min-height:44px;padding:8px 16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--cy);color:var(--bg)}h1{text-shadow:0 0 22px #35e4ff99}h2{text-shadow:0 0 20px #35e4ff55}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+input,select{font:400 16px Mukta,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;min-height:46px;padding:8px 14px;width:100%}label{font-weight:700;display:block}label input,label select{margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#top{padding-top:14px;padding-bottom:20px}
+header{padding:9px max(5vw,16px);border-bottom:1px solid var(--line)}header div{max-width:1240px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.enq{background:var(--sun);color:#080b1f;border-color:var(--sun)}header b{font:400 24px/1.4 "Tilt Neon",sans-serif;color:var(--sun);text-shadow:0 0 16px var(--sun)}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:center;gap:12px;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));background:#0a0f2b;border-top:2px solid var(--cy);box-shadow:0 0 26px -4px var(--cy)}
+nav a{flex:1;max-width:240px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:16px;font-weight:700;font-size:18px;text-decoration:none;color:var(--soft);border:2px solid transparent}
+nav a[aria-current]{color:var(--ink);border-color:var(--hot);background:#2a1039;box-shadow:0 0 18px -3px var(--hot)}nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}nav a[aria-current] svg{color:var(--hot)}
+.world{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:14px}
+#stage{position:relative;height:clamp(430px,calc(100vh - 265px),640px);touch-action:pan-y;cursor:grab;user-select:none}
+#stage canvas{position:absolute;inset:0;display:block;-webkit-mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000);mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000),linear-gradient(#0000,#000 12%,#000 90%,#0000);mask-composite:intersect}
+#panel{--c:var(--cy);background:var(--card);border:2px solid var(--c);box-shadow:0 0 26px -4px var(--c),inset 0 0 30px -18px var(--c);border-radius:20px;padding:24px}#panel h2{color:var(--c);text-shadow:0 0 18px var(--c)}
+#panel dl{margin:14px 0 0}#panel dt{font-weight:700;margin-top:10px}#panel dd{margin:0}
+#panel .big{font:700 19px/1.3 "Tilt Neon",sans-serif;color:var(--ink);margin-top:6px}#panel dt{color:var(--c)}
+@media(max-width:860px){.world{grid-template-columns:minmax(0,1fr);gap:14px}#stage{min-height:0;height:min(112vw,470px)}}
+.open{background:var(--hot);color:#080b1f;border-color:var(--hot);box-shadow:0 0 16px -2px var(--hot)}
+#likes{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}#likes button{min-height:40px;padding:5px 12px;font-size:15px}#out{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}#out h2{font-size:25px}#panel{padding:18px 20px!important}#panel dl{margin-top:4px!important}
+@media(max-width:860px){#likes{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}#likes button{flex:none;min-height:44px}}
+#crumb{display:flex;flex-wrap:wrap;gap:8px 24px;margin:12px 0 0}#crumb>*{position:relative;min-height:40px;padding:7px 15px;border-radius:10px;font-weight:600;font-size:16px;line-height:1.4}
+#crumb>*+*::before{content:"";position:absolute;left:-19px;top:50%;width:9px;height:9px;border:solid var(--soft);border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg)}
+#crumb button{border-color:var(--k);color:var(--k)}#crumb button[aria-current]{background:var(--k);color:#080b1f}#crumb span{border:2px dashed var(--hot);color:var(--ink)}
+#labels>*{position:absolute;left:0;top:0;z-index:5;max-width:min(47%,240px);min-height:44px;padding:6px 13px;border-radius:14px;font:600 16px/1.2 Mukta,sans-serif;text-align:center;background:#0b1130;border:2px solid var(--k);color:var(--ink);box-shadow:0 0 16px -4px var(--k);opacity:0;will-change:transform}
+#labels.on>*{opacity:1;transition:opacity .35s}#labels .rt{background:var(--k);color:#080b1f;font:400 20px/1.2 "Tilt Neon",sans-serif;max-width:80%}#labels span{display:flex;align-items:center;justify-content:center;min-height:36px;max-width:min(78%,300px)}#labels .end{background:var(--k);color:#080b1f}
+.opt{display:grid;gap:8px;margin-top:14px}.opt button{text-align:left;border-radius:12px;border-color:var(--k);padding:10px 14px;line-height:1.35}.opt b{color:var(--k);font-size:18px}.opt small{display:block;font-weight:400;font-size:15px;color:var(--soft)}
+@media(max-width:560px){#crumb{gap:8px 20px}#crumb>*{font-size:14px;padding:7px 9px}#crumb>*+*::before{left:-16px;width:7px;height:7px}#labels>*{font-size:14px;padding:5px 9px;border-radius:12px}#labels .rt{font-size:18px}}
+@media(min-width:861px){#stage{position:sticky!important;top:12px}}
+.open{margin-top:18px;width:100%}
+body:not(.j) #jobs,body.j>.band:not(#jobs):not(footer){display:none}
+</style>
+<header id="career"><div><b id="brand">10Vijunction</b><button type="button" class="enq">Free guidance</button></div></header>
+<section class="band" id="top"><div class="in">
+<h1>What after Class 10?</h1>
+<div id="crumb" aria-label="Your path"></div>
+<div class="world"><div id="stage"><div id="labels"></div></div><article id="panel"><h2>Tap what you like</h2><div id="likes" role="group" aria-label="Things you like"></div><div id="out" aria-live="polite"></div></article></div>
+</div></section>
+<style>
+.dt{display:grid;grid-template-columns:150px minmax(0,1fr) 110px;gap:2px 20px;padding:10px 0;border-top:1px solid var(--line);align-items:baseline}.dt b{color:var(--cy)}.dt span:last-child{font-weight:700;color:var(--hot);text-align:right}
+@media(max-width:600px){.dt{grid-template-columns:minmax(0,1fr) auto}.dt>div{grid-column:1/-1;grid-row:2}}
+</style>
+<section class="band" id="dates"><div class="in"><h2>Important dates</h2><div id="dl" style="margin-top:14px"></div></div></section>
+
+<style>
+#join{background:var(--sky)}.jg{max-width:640px;margin-top:16px}
+#ef{display:grid;gap:12px}.pv{white-space:pre-line;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;user-select:text}.wa{display:inline-block;background:var(--sun);color:#080b1f;font-weight:700;text-decoration:none;border-radius:999px;padding:12px 20px}#send{display:inline-block;background:var(--sun);color:#080b1f;border-color:var(--sun);min-height:50px;font-size:17px}
+</style>
+<section class="band" id="join"><div class="in"><h2>Free career guidance</h2><p style="margin-top:6px">Confused about what to choose after Class 10? Ask us. It costs nothing.</p><div class="jg">
+<form id="ef"><label>Student name<input id="en" autocomplete="name"></label><label>Class<select id="ec"><option>Class 9</option><option selected>Class 10</option><option>Class 11</option><option>Class 12</option><option>Class 12 passed</option></select></label><label>Interested in<input id="eg" placeholder="Pick from the tree, or type here"></label><label>Your question<input id="eq" placeholder="Which stream should I take?"></label><button type="submit" id="send"></button><div id="em" aria-live="polite"></div></form></div></div></section>
+
+<style>
+#jobs{padding-top:34px}@media(max-width:700px){#jobs{padding-top:22px}#tabs{gap:6px}#tabs button{font-size:15px!important;padding:8px 10px}}
+#bar{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+#tabs{margin-top:20px}#tabs button{font-size:17px}
+summary{cursor:pointer;font-weight:700;min-height:44px;padding:9px 0;color:var(--cy)}
+.filters{display:flex;flex-wrap:wrap;gap:14px 32px}.filters p{font-weight:700;margin-bottom:6px}
+.job{display:grid;grid-template-columns:104px minmax(0,1.5fr) minmax(0,1.3fr) 236px;gap:8px 24px;padding:20px 0;border-top:1px solid var(--line);align-items:start}
+.job .n{font:400 28px/1.1 "Tilt Neon",sans-serif;color:var(--cy)}.job small{display:block;font-size:14px;color:var(--soft);font-family:Mukta,sans-serif;line-height:1.4;margin-top:3px}
+.job .due{font-weight:700;font-size:18px}.job .soon{color:var(--hot)}.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.act a{background:var(--hot);color:#080b1f;font-weight:700;text-decoration:none;border-radius:999px;min-height:44px;padding:10px 18px;line-height:24px}
+#how{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}#how li{border-top:6px solid var(--cy);padding-top:12px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;margin-top:44px}.two ul,#money ul{padding-left:20px;margin:12px 0 0}.two li,#money li{margin-bottom:10px}
+@media(max-width:860px){.job{grid-template-columns:86px minmax(0,1fr)}.job>:nth-child(n+3){grid-column:2}#how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}#bar{grid-template-columns:repeat(2,minmax(0,1fr))}#bar label:first-child{grid-column:1/-1}}
+@media(max-width:460px){#how{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}.job>:nth-child(n+3){grid-column:1}}
+</style>
+<section class="band" id="jobs"><div class="in"><h1>Jobs for 10th pass</h1><p id="from" style="margin-top:8px"></p>
+<div class="chips" id="tabs" role="group" aria-label="Type of job"></div>
+<div id="bar"><label>Search jobs<input id="jq" type="search" placeholder="Railway, driver, peon" autocomplete="off"></label><label>State<select id="js"></select></label><label>Sort by<select id="jo"><option value="0">Closing soonest</option><option value="1">Most posts</option></select></label></div>
+<details id="gf"><summary>Filter by age and qualification</summary><div class="filters"><div><p>Your age</p><div class="chips" id="fa" role="group" aria-label="Your age"></div></div><div><p>Your qualification</p><div class="chips" id="fq" role="group" aria-label="Your qualification"></div></div></div></details>
+<p id="count" aria-live="polite" style="margin:18px 0 2px;font-weight:700"></p><p class="lead" id="note" style="margin:0 0 14px"></p><div id="list"></div>
+<p class="lead" style="margin:22px 0 0">Read the official notice before you apply. Nobody can sell you a government job.</p>
+</div></section>
+
+<nav aria-label="Pages"><a href="#career" id="nc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22v-9M12 17l-4-3M12 15l4-3M7 14a4 4 0 0 1-1-7.8A6 6 0 0 1 17.6 6 4 4 0 0 1 17 14"/></svg>Career</a><a href="#jobs" id="nj"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v12H3zM8.500 8V5h7v3M3 13h18M12 12v2.500"/></svg>Jobs</a></nav>
+<footer class="band" style="padding-block:18px"><div class="in"><p>A free, independent guide, not a government website. Eligibility rules, dates and vacancies change, so confirm them in the official notice. <span id="ck"></span></p></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let store={};try{store=JSON.parse(localStorage.after10||'{}')}catch(e){}
+const save=()=>{try{localStorage.after10=JSON.stringify(store)}catch(e){}};
+const R=[
+{n:'Arts',t:'Arts (Humanities)',s:'Law, civil services, teaching, media and design.',d:'Class 11 and 12, then a degree',ad:'Class 11 admission on Class 10 marks.',w:'It is not a "weak student" stream, but plan the degree that follows.',go:'Lawyer, civil servant, teacher, psychologist, journalist, designer.'},
+{n:'Commerce',t:'Commerce',s:'Business, banking, accounts and finance.',d:'Class 11 and 12, then a degree or professional course',ad:'Class 11 admission on Class 10 marks.',w:'Keep Maths if you can. Several finance and economics degrees ask for it.',go:'Chartered accountant, company secretary, banker, financial analyst.'},
+{n:'Biology',t:'Science with Biology (PCB)',s:'Medicine, health care, agriculture and research.',d:'Class 11 and 12, then a degree',ad:'Class 11 admission on Class 10 marks. Some schools set a cut-off in Science.',w:'Biology without Maths closes most engineering courses. Take both (PCMB) if you are unsure.',go:'Doctor, dentist, nurse, pharmacist, agriculture scientist.'},
+{n:'Maths',t:'Science with Maths (PCM)',s:'Engineering, computers, defence and aviation.',d:'Class 11 and 12, then a degree',ad:'Class 11 admission on Class 10 marks. Some schools set a cut-off in Maths and Science.',w:'The jump from Class 10 Maths is big, so start early.',go:'Engineer, software developer, pilot, defence officer, architect.'}];
+const C=['#ff5cab','#ffb52e','#5effb1','#35e4ff'];
+// branch, subject group, what you study, careers: [name, years after Class 10, steps, who can apply, what you need]
+// Degree tree. deg(name, years, years text, who can apply, interests, children); sub(subject, jobs after the first degree, next degree, jobs after that)
+// a job is 'Name: how to enter: what you need'
+const job=t=>{const[n,x,w]=t.split(': ');return{n,x,w}};
+const jobs_=t=>t?t.split('; ').map(job):[];
+const deg=(n,y,yt,e,g,kids)=>({n,y,yt,e,g,kids});
+const sub=(n,a,m,b,g)=>({n,g,kids:[...(m?[{n:m,m:1,kids:jobs_(b)}]:[]),...jobs_(a)]});
+const PROF='Professor: UGC NET exam: Good marks in the master\'s degree. A PhD helps you rise.',PROFS='Professor: CSIR NET exam: Good marks in the master\'s degree. A PhD helps you rise.',IAS='Civil servant: UPSC or state PSC exam: Any degree and age 21 to 32 for UPSC. One to three years of steady preparation.',TCH='School teacher: BEd, 2 years, then CTET or state TET: About 50% in the degree for BEd admission.';
+// who can join each next degree, and its length
+const NEXT={MA:[2,'BA in the same or a related subject, usually 50%. Entrance: CUET PG or university test.'],MSc:[2,'BSc in the same or a related subject, usually 50 to 55%. Entrance: CUET PG, IIT JAM or university test.'],MCom:[2,'BCom, usually 50%. Entrance: CUET PG or merit.'],MBA:[2,'Any degree, usually 50%. Entrance: CAT, CMAT, MAT or state test.'],MTech:[2,'BTech in the branch, usually 60%. Entrance: GATE.'],MCA:[2,'BCA or a degree with Maths. Entrance: NIMCET, CUET PG or state test.'],LLM:[1,'LLB with 50% (45% for SC, ST and PwD). Entrance: CLAT PG.'],MDes:[2,'BDes or a related degree. Entrance: CEED or the institute\'s own test.'],MFA:[2,'BFA. Entrance: portfolio and university test.'],MSW:[2,'Any degree, usually 50%. Entrance: CUET PG or university test.'],MEd:[2,'BEd or BA BEd, usually 50%.'],MD:[3,'MBBS with internship. Entrance: NEET PG.'],MS:[3,'MBBS with internship. Entrance: NEET PG.'],MDS:[3,'BDS with internship. Entrance: NEET MDS.'],MPharm:[2,'BPharm, usually 55%. Entrance: GPAT.'],MPT:[2,'BPT with internship. Entrance: university test.'],MVSc:[2,'BVSc. Entrance: ICAR or university test.'],MArch:[2,'BArch. Entrance: GATE or university test.'],PG:[2,'Hotel management degree. Entrance: university test or CAT.']};
+const DATA=[
+// Arts
+{st:'Arts',kids:[
+deg('BA',3,'3 to 4 years','Class 12 in any stream. Entrance: CUET or merit.',[4,7],[
+ sub('History',IAS+'; Tour and heritage guide: Tourism ministry guide licence: Good speaking and one foreign language.','MA History',PROF+'; Archaeologist: Archaeology diploma or MA Archaeology: Field work and patience.; Museum curator: Museology course: Care with old objects and records.',[4]),
+ sub('Political Science',IAS+'; Journalist: Journalism diploma, 1 year: Clear writing and published work.','MA Political Science',PROF+'; Policy analyst: Research internship: Statistics and report writing.',[4]),
+ sub('Economics','Bank officer: IBPS or SBI PO exam: Any degree and age 20 to 30 for IBPS. Fast arithmetic and reasoning.; Market research analyst: Excel and statistics course: Comfort with numbers.','MA Economics','Economist: Research or bank post: Strong Maths and statistics.; Economic Service officer: UPSC IES exam: Master\'s in economics or statistics, age 21 to 30.; '+PROF,[3,0]),
+ sub('Psychology','HR executive: HR course or MBA later: Good listening and communication.; Special educator: Special education BEd or diploma: Patience and council registration.','MA Psychology','Counsellor: Counselling diploma: Supervised practice.; Clinical psychologist: Licensed clinical psychology course: Registration with the national council.; '+PROF,[7,1]),
+ sub('Sociology',IAS+'; NGO worker: Field internship: Local language and travel.','MA Sociology',PROF+'; Social researcher: Survey and data training: Field work and report writing.',[7]),
+ sub('Geography',IAS+'; Map and GIS assistant: GIS certificate: QGIS or ArcGIS practice.','MA Geography','GIS specialist: GIS projects: Remote sensing and mapping software.; Urban planner: Master of Planning: Accepted from geography at many colleges.; '+PROF,[6]),
+ sub('English',TCH+'; Content writer: Writing portfolio: Ten good samples and basic SEO.','MA English',PROF+'; Book editor: Publishing course: Sharp grammar and wide reading.',[4]),
+ sub('Hindi, Sanskrit',TCH+'; Translator: Translation diploma, 1 year: Command of two languages.','MA Hindi or Sanskrit','Hindi officer: SSC translator or bank exam: Hindi and English both studied in the degree.; '+PROF,[4])]),
+deg('BA LLB',5,'5 years','Class 12 in any stream with 45% (40% for SC and ST) for CLAT. No upper age limit.',[4,7],[
+ ...jobs_('Lawyer: Bar enrolment and All India Bar Exam: Reading speed, English and argument.; Judge: State judicial service exam: Some years of court practice are usually needed, so check the state rule.; Company legal adviser: Law internship: Contract drafting.'),{n:'LLM',m:1,kids:jobs_('Law professor: UGC NET exam: Good marks in LLM.; Specialist lawyer: Practice in one field: Tax, criminal or company law.')}]),
+deg('BDes',4,'4 years','Class 12 in any stream. Entrance: NID, NIFT or UCEED, each with its own age limit.',[5],[
+ sub('Fashion','Fashion designer: Portfolio and internship: Drawing, stitching and trends.','MDes Fashion','Brand design head: Work experience: A strong collection.; Design teacher: Institute selection: Portfolio and teaching.'),
+ sub('Graphic design','Graphic designer: Portfolio: Design software and ideas.; App and web designer: UX portfolio: User research and prototypes.','MDes Visual Communication','Design lead: Work experience: Managing a team and clients.; Design teacher: Institute selection: Portfolio and teaching.'),
+ sub('Product design','Product designer: Internship: Sketching, 3D models and materials.','MDes Product Design','Senior product designer: Work experience: Finished products in the market.')]),
+deg('BFA',4,'4 years','Class 12 in any stream. Entrance: drawing test and portfolio.',[5],[
+ sub('Painting','Artist: Exhibitions and sales: Regular work and a portfolio.; Art teacher: BEd or school selection: Teaching practice.','MFA Painting','Art professor: UGC NET exam: Good marks in MFA.; Gallery curator: Gallery internship: Art history.'),
+ sub('Animation','Animator: Showreel: Drawing and animation software.; Illustrator: Portfolio: A clear personal style.','MFA Animation','Animation director: Studio experience: Storytelling and team work.')]),
+deg('BJMC',3,'3 years','Class 12 in any stream. Entrance: CUET or college test.',[4],[
+ ...jobs_('Reporter: Internship: Clear writing and field work.; Public relations officer: Internship: Good speaking and writing.'),{n:'MA Journalism',m:1,kids:jobs_('News editor: Newsroom experience: Judgement and speed.; Documentary maker: Film projects: Camera, editing and research.')}]),
+deg('BA BEd',4,'4 years','Class 12, usually 50%. Entrance: national or state teacher education test.',[7,4],[
+ ...jobs_('School teacher: CTET or state TET: Then a school or state recruitment exam.'),{n:'MEd',m:1,kids:jobs_('Teacher trainer: UGC NET or state selection: Teaching experience.; School principal: Teaching experience: Several years in school.')}]),
+deg('BSW',3,'3 years','Class 12 in any stream. Entrance: CUET or merit.',[7],[
+ ...jobs_('Community worker: Field work: Local language and travel.'),{n:'MSW',m:1,kids:jobs_('Hospital social worker: Hospital internship: Calm with patients and families.; NGO manager: Project experience: Reports, budgets and people.; Labour welfare officer: State or company selection: MSW with labour welfare papers.')}])]},
+// Commerce
+{st:'Commerce',kids:[
+deg('BCom',3,'3 to 4 years','Class 12, Commerce preferred. Entrance: CUET or merit.',[3],[
+ sub('Accounting','Accountant: Tally and GST course: Neat books and Excel.; Audit assistant: Work in a CA firm: Attention to detail.','MCom Accounting',PROF+'; Finance manager: Work experience: Budgets and reporting.',[3]),
+ sub('Banking, Insurance','Bank officer: IBPS or SBI PO exam: Any degree and age 20 to 30 for IBPS. Fast arithmetic.; Insurance officer: LIC or insurance company exam: Reasoning, English and insurance basics.','MBA Finance','Investment banker: Internship: Financial modelling.; Branch manager: Bank experience: Sales targets and people skills.',[3,0]),
+ sub('Taxation','GST practitioner: GST registration: A Commerce degree and return filing practice.; Tax assistant: SSC CGL exam: Any degree and typing speed.','MCom Taxation','Tax consultant: Practice with a firm: Up-to-date tax law.; '+PROF,[3]),
+ sub('E-commerce','Online store manager: Marketplace training: Listings, ads and stock.; Digital marketer: Marketing certificate: Ads and analytics.','MBA Marketing','Brand manager: Internship: Creativity and numbers.; Sales head: Work experience: Targets and team leading.',[3,6])]),
+deg('BBA',3,'3 to 4 years','Class 12 in any stream. Entrance: CUET, IPMAT or college test.',[3,7],[
+ sub('Finance','Financial analyst: Excel and modelling course: Accounts and valuation.','MBA Finance','Investment banker: Internship: Financial modelling.; Finance manager: Work experience: Budgets and reporting.',[3,0]),
+ sub('Marketing','Sales executive: Internship: Speaking and confidence.; Digital marketer: Marketing certificate: Ads and analytics.','MBA Marketing','Brand manager: Internship: Creativity and numbers.; Product manager: Work experience: Understanding customers.',[3]),
+ sub('Human Resources','HR executive: Internship: Listening and record keeping.','MBA Human Resources','HR manager: Work experience: Labour law and hiring.',[7])]),
+deg('BSc Economics',3,'3 to 4 years','Class 12, with Maths at most strong colleges. Entrance: CUET.',[0,3],[
+ ...jobs_('Bank officer: IBPS or SBI PO exam: Any degree and age 20 to 30 for IBPS.; Data analyst: Excel, SQL and Python: Statistics and clear charts.'),{n:'MA Economics',m:1,kids:jobs_('Economist: Research or bank post: Strong Maths and statistics.; Economic Service officer: UPSC IES exam: Master\'s in economics or statistics, age 21 to 30.; '+PROF)}]),
+deg('CA, CS, CMA',4,'About 3 to 4 years','Class 12 in any stream. You can take these courses along with BCom.',[3],
+ jobs_('Chartered accountant: CA Foundation, Intermediate, 2-year articleship and Final: Steady daily study. You can register after Class 10.; Company secretary: CSEET, Executive, Professional and training: Good English and law.; Cost accountant: CMA Foundation, Intermediate, training and Final: Costing and Maths.; Actuary: ACET, then actuarial papers: Very strong Maths and statistics.')),
+deg('BHM',4,'3 to 4 years','Class 12 in any stream. Entrance: NCHM JEE or college test.',[7],[
+ ...jobs_('Hotel executive: Hotel training: Long shifts and good manners.; Chef: Kitchen training: Hygiene and stamina.'),{n:'PG Hotel Management',m:1,kids:jobs_('Hotel manager: Hotel experience: Staff, budgets and guests.')}])]},
+// Biology
+{st:'Science with Biology',kids:[
+deg('MBBS',5.5,'5½ years with internship','Class 12 with Physics, Chemistry, Biology and English, 50% in PCB (40% for SC, ST and OBC). Age 17 by 31 December of the admission year. Entrance: NEET.',[1,7],[
+ ...jobs_('Doctor: State medical registration: A high NEET rank. Government seats cost far less than private ones.'),
+ {n:'MD',m:1,kids:jobs_('Physician: MD General Medicine: A good NEET PG rank.; Child specialist: MD Paediatrics: Patience with children and parents.; Skin specialist: MD Dermatology: A very high NEET PG rank.; Heart specialist: MD Medicine, then DM Cardiology, 3 years: NEET SS exam.')},
+ {n:'MS',m:1,kids:jobs_('Surgeon: MS General Surgery: Steady hands and stamina.; Bone specialist: MS Orthopaedics: Strength and precision.; Eye specialist: MS Ophthalmology: Fine hand control.; Women\'s specialist: MS Obstetrics and Gynaecology: Emergency duty at any hour.')}]),
+deg('BDS',5,'5 years with internship','Same as MBBS: 50% in PCB (40% for SC, ST and OBC) and age 17. Entrance: NEET.',[1,7],[
+ ...jobs_('Dentist: State dental registration: Steady hands.'),{n:'MDS',m:1,kids:jobs_('Orthodontist: MDS Orthodontics: A good NEET MDS rank.; Oral surgeon: MDS Oral Surgery: Hospital training.')}]),
+deg('BSc',3,'3 to 4 years','Class 12 with Physics, Chemistry and Biology, usually 50%. Entrance: CUET or merit.',[1],[
+ sub('Botany',TCH+'; Plant nursery owner: Horticulture training: Land and local market.','MSc Botany',PROFS+'; Plant scientist: PhD or research fellowship: Lab and field work.',[1]),
+ sub('Zoology',TCH+'; Wildlife worker: Forest or NGO project: Fitness and field work.','MSc Zoology',PROFS+'; Fisheries officer: State PSC exam: Check the subjects your state accepts.',[1]),
+ sub('Microbiology','Lab microbiologist: Lab internship: Clean technique and record keeping.; Food safety analyst: Food safety course: Testing methods.','MSc Microbiology','Research scientist: PhD or research fellowship: Patience with experiments.; '+PROFS,[1]),
+ sub('Biotechnology','Lab technician in biotech: Lab internship: Careful lab work.; Quality analyst: Company training: Testing and documents.','MSc Biotechnology','Biotech scientist: PhD or company research: Lab skills and data.; '+PROFS,[1,6]),
+ sub('Biochemistry','Medical lab executive: Lab training: Accuracy.','MSc Biochemistry','Clinical biochemist: Hospital lab post: Quality control.; '+PROFS,[1])]),
+deg('BSc Nursing',4,'4 years','Class 12 with PCB and English, usually 45%, and age 17. Entrance: state test, NEET or merit.',[7,1],[
+ ...jobs_('Staff nurse: State nursing registration, then NORCET or state exam: Kindness and night shifts.'),{n:'MSc Nursing',m:1,kids:jobs_('Nursing teacher: College selection: Clinical experience.; Nursing superintendent: Hospital experience: Managing teams.')}]),
+deg('BPharm',4,'4 years','Class 12 with Physics, Chemistry and Biology or Maths. Entrance: state test or merit.',[1],[
+ ...jobs_('Pharmacist: State pharmacy registration: Your own shop also needs a drug licence.; Drug inspector: State PSC or UPSC exam: Some posts ask for experience.'),{n:'MPharm',m:1,kids:jobs_('Drug research scientist: Company research post: Lab skills.; Pharmacy professor: College selection or PhD: Good marks and GPAT.')}]),
+deg('BPT',5,'About 5 years with internship','Class 12 with PCB, 50%. NEET is planned to become compulsory from 2027-28, so check first.',[7,1],[
+ ...jobs_('Physiotherapist: Registration: Fitness and patience.'),{n:'MPT',m:1,kids:jobs_('Sports physiotherapist: Sports team internship: Travel and injury care.; Neuro physiotherapist: Hospital training: Long-term patient care.')}]),
+deg('BVSc',5.5,'5½ years with internship','Class 12 with PCB and English, usually 50%, and age 17. Entrance: NEET.',[1],[
+ ...jobs_('Veterinary doctor: State veterinary registration: Comfort with animals.'),{n:'MVSc',m:1,kids:jobs_('Animal surgeon: Hospital practice: Surgery training.; Livestock scientist: ICAR research exam: PhD helps.')}]),
+deg('BSc Agriculture',4,'4 years','Class 12 with Science or Agriculture, usually 50%. Entrance: CUET or state test.',[1],[
+ ...jobs_('Agriculture officer: State PSC or IBPS specialist exam: Field visits.; Farm business owner: Training and loan scheme: Land and market knowledge.'),{n:'MSc Agriculture',m:1,kids:jobs_('Agriculture scientist: ICAR research exam: PhD helps.; Seed company expert: Company research post: Field trials.')}])]},
+// Maths
+{st:'Science with Maths',kids:[
+deg('BTech',4,'4 years','Class 12 with Physics and Maths. NITs and IIITs also ask for 75% (65% for SC and ST) or a place in the top 20 percentile. Entrance: JEE Main or state test.',[0,2],[
+ sub('Computer Science','Software engineer: Coding practice and internship: Data structures and real projects.; Cyber security analyst: Security certificate: Networking and Linux.','MTech Computer Science','AI engineer: Research projects: Maths and machine learning.; Engineering professor: UGC NET or PhD: Good marks in MTech.',[6,0]),
+ sub('Mechanical','Mechanical engineer: Campus or company selection: CAD and workshop skills.; Railway engineer: RRB JE or UPSC ESE exam: Strong core subjects.','MTech Mechanical','Design engineer: Company research post: Simulation software.; Engineering professor: PhD: Good marks in MTech.',[2,0]),
+ sub('Civil','Site engineer: Company selection: Drawings and site work.; Government engineer: SSC JE, state or UPSC ESE exam: Strong core subjects.','MTech Structures','Structural engineer: Design office post: Building codes and software.; Engineering professor: PhD: Good marks in MTech.',[2]),
+ sub('Electrical','Electrical engineer: Company selection: Machines and power systems.; Power company engineer: GATE or state exam: Strong core subjects.','MTech Power Systems','Power system engineer: Grid or company post: Simulation software.; Engineering professor: PhD: Good marks in MTech.',[2,0]),
+ sub('Electronics','Electronics engineer: Internship: Circuits and embedded systems.; Telecom engineer: Company or government exam: Networks.','MTech VLSI','Chip designer: Internship: Digital design and Verilog.; Space scientist: ISRO exam: Good marks and strong basics.',[2,6]),
+ sub('Aerospace','Aircraft design engineer: Company selection: Fluid mechanics and CAD.','MTech Aerospace','Space scientist: ISRO or DRDO selection: Good marks and strong basics.',[0,2])]),
+deg('BSc',3,'3 to 4 years','Class 12 with Physics, Chemistry and Maths, usually 50%. Entrance: CUET or merit.',[0],[
+ sub('Mathematics',TCH+'; '+IAS,'MSc Mathematics',PROFS+'; Data scientist: Python and machine learning: Projects.',[0]),
+ sub('Physics',TCH+'; Meteorology assistant: IMD or SSC exam: Physics and Maths in the degree.','MSc Physics','Research scientist: BARC, ISRO or PhD selection: Strong basics.; '+PROFS,[0]),
+ sub('Chemistry',TCH+'; Quality chemist: Company training: Lab safety.','MSc Chemistry','Drug or chemical researcher: Company research post: Lab skills.; '+PROFS,[1]),
+ sub('Statistics','Data analyst: Excel, SQL and Python: Clear charts.; Statistical investigator: SSC CGL exam: Statistics in the degree.','MSc Statistics','Statistical Service officer: UPSC ISS exam: Age 21 to 30.; Data scientist: Python and machine learning: Projects.',[0,6])]),
+deg('BCA',3,'3 to 4 years','Class 12; some colleges ask for Maths. Entrance: CUET or merit.',[6],[
+ ...jobs_('Web developer: Projects and internship: Two or three live websites.; IT support engineer: Networking certificate: Patience with users.'),{n:'MCA',m:1,kids:jobs_('Software engineer: Campus or company selection: Data structures.; Cloud engineer: Cloud certificate: Linux and networking.')}]),
+deg('BArch',5,'5 years','Class 12 with Physics and Maths, usually 45 to 50%. Entrance: NATA or JEE Main Paper 2.',[5,0],[
+ ...jobs_('Architect: Council of Architecture registration: Drawing and design sense.'),{n:'MArch',m:1,kids:jobs_('Urban designer: City or company projects: Planning software.; Landscape architect: Design office post: Plants, land and water.')}]),
+deg('NDA',4,'About 4 years','Unmarried, about 16½ to 19½ years. PCM for Navy and Air Force; any stream for Army. Entrance: NDA exam and SSB interview.',[8],
+ jobs_('Army officer: Training at NDA and IMA: Fitness and leadership.; Navy officer: Training at NDA and INA: PCM in Class 12 and good eyesight.; Air Force officer: Training at NDA and Air Force Academy: PCM in Class 12 and strict medical fitness.')),
+deg('Flying, sailing',3,'2 to 4 years','Class 12 with Physics and Maths. Age 18 for a pilot licence. Merchant navy usually asks for 60% in PCM and 50% in English.',[8,0],
+ jobs_('Commercial pilot: DGCA papers and 200 flying hours: Class 1 medical. Training is very costly, so plan the money early.; Merchant navy officer: IMU CET, then nautical course: Sea-fitness medical and clear eyesight.'))]}];
+// give every node an id, its parent and its branch
+const N=[];
+const walk=(n,up,b,d)=>{n.id=N.length;n.up=up;n.b=b;n.d=d;N.push(n);(n.kids||[]).forEach(k=>walk(k,n,b,d+1))};
+R.forEach((q,i)=>walk(Object.assign(q,DATA[i]),null,i,1));
+let grow=()=>{};
+const btn=(l,on,i)=>`<button type="button" data-i="${i}" aria-pressed="${!!on}">${l}</button>`;
+let cur=null,flat3=false;
+const L=['Maths','Biology','Building things','Business','Reading','Drawing','Computers','Helping people','Sports'];
+let likes=new Set((store.l||[]).filter(x=>x<9)),picks=false;
+const opt=(id,c,t,d)=>`<button type="button" data-id="${id}" style="--k:${c}"><b>${t}</b><small>${d}</small></button>`;
+const line=n=>{const a=[];for(let x=n;x;x=x.up)a.unshift(x);return a};
+const root=n=>line(n)[1],nx=n=>NEXT[n.n.split(' ')[0]];
+// a subject shows its full degree name, such as BA History
+const full=n=>n.d>2&&!n.m&&!n.x&&n.up.y?n.up.n+' '+n.n:n.n;
+// the box: interests stay on top, and whatever was tapped last shows below them
+function chips(){$('likes').innerHTML=L.map((x,i)=>`<button type="button" data-l="${i}" aria-pressed="${likes.has(i)}">${x}</button>`).join('')}
+function show2(h,b){$('panel').style.setProperty('--c',b===undefined?'var(--cy)':C[b]);$('out').innerHTML=h}
+function suggest(){const s=N.filter(n=>n.g&&!(n.y&&n.kids.some(k=>k.g))).map(n=>{const t=[...new Set([...(n.g||[]),...(root(n).g||[])])];return[n,t.filter(z=>likes.has(z)).length*2+(likes.has(n.g[0])?1:0)+(n.g.some(z=>likes.has(z))?1:0)]}).filter(x=>x[1]>.6).sort((a,b)=>b[1]-a[1]),seen={};
+ const v=s.filter(([n])=>(seen[root(n).id]=(seen[root(n).id]||0)+1)<=1).slice(0,4);
+ show2(v.length?`<h3>These suit you</h3><div class="opt">${v.map(([n])=>opt(n.id,C[n.b],full(n),`${R[n.b].n}. ${root(n).yt} after Class 12`)).join('')}</div>`:'<p>Tap what you like above, or tap a branch on the tree. The details show here.</p>'+(flat3?`<div class="opt">${R.map((q,i)=>opt(q.id,C[i],q.n,q.s)).join('')}</div>`:''))}
+const dl=a=>`<dl>${a.filter(x=>x[1]).map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl>`;
+function steps(n){const a=['Pass Class 10',`Class 11 and 12, ${R[n.b].st}`],l=line(n),g=l[1],sb=l.find(x=>x.d>2&&!x.m&&!x.x),m=l.find(x=>x.m);a.push(`${sb?full(sb):g.n}, ${g.yt.replace(' with internship','')}`);if(m)a.push(`${m.n}, ${nx(m)[0]} ${nx(m)[0]==1?'year':'years'}`);a.push(n.x,n.n);return a}
+const total=n=>{const m=line(n).find(x=>x.m);return 2+root(n).y+(m?nx(m)[0]:0)},yr=v=>String(v).replace('.5','½');
+function box(n){const c=C[n.b],kids=n.kids||[],more=flat3?`<div class="opt">${kids.map(k=>opt(k.id,c,full(k),k.x||'')).join('')}</div>`:'';let h;
+ if(n.d==1)h=`<h2>${n.t}</h2><p class="big">2 years of Class 11 and 12, then a degree</p>`+dl([['Good for',n.s],['Degrees',kids.map(k=>k.n).join(', ')],['How to get in',n.ad],['Be careful',n.w]]);
+ else if(n.x){const m=line(n).find(x=>x.m);h=`<h2>${n.n}</h2><p class="big">About ${yr(total(n))} years or more after Class 10</p>`+dl([['Eligibility',root(n).e],[m?`For ${m.n}`:'',m&&nx(m)[1]],['Last step',n.x],['What you need',n.w]])+(flat3?`<ol class="path">${steps(n).map(x=>`<li>${x}</li>`).join('')}</ol>`:'')+'<button type="button" class="enq" style="margin-top:16px">Ask about this career</button>'}
+ else if(n.m)h=`<h2>${n.n}</h2><p class="big">${nx(n)[0]} ${nx(n)[0]==1?'year':'years'}, after ${n.up.y?n.up.n:full(n.up)}</p>`+dl([['Eligibility',nx(n)[1]],['Careers after this',kids.map(k=>k.n).join(', ')]]);
+ else if(n.y){const p=kids.some(k=>k.g||k.kids&&!k.m);h=`<h2>${n.n}</h2><p class="big">${n.yt}, after Class 12</p>`+dl([['Eligibility',n.e],[p?'Subjects':'Next',kids.map(k=>k.n).join(', ')]])}
+ else{const m=kids.find(k=>k.m);h=`<h2>${full(n)}</h2><p class="big">${root(n).yt}, after Class 12</p>`+dl([['Eligibility',root(n).e],['Work right after it',kids.filter(k=>k.x).map(k=>k.n).join(', ')],['Or study further',m&&m.n]])}
+ show2(h+more,n.b)}
+// one level at a time; the tree and the box always show the same thing
+function draw(){const c=cur?C[cur.b]:'#c8ff3d',st=cur?line(cur):[],ask=!cur?'Choose a branch':!cur.kids?'':cur.d==1?'Choose a degree':cur.kids.some(k=>k.kids&&!k.m)?'Choose a subject':cur.m?'Choose a career':'Choose the next step';
+ $('crumb').innerHTML=`<button type="button" data-home="1" style="--k:#c8ff3d" ${cur?'':'aria-current="step"'}>Class 10</button>`+st.map(x=>`<button type="button" data-id="${x.id}" style="--k:${c}" ${x==cur?'aria-current="step"':''}>${x.n}</button>`).join('')+(ask?`<span>${ask}</span>`:'');
+ const kid=k=>({t:(k.kids?'+ ':'')+k.n,a:`data-id="${k.id}"`,c:cur?0:C[k.b]});
+ grow(cur&&!cur.kids?{c,path:steps(cur)}:cur?{c,root:cur.n,up:cur.up?`data-id="${cur.up.id}"`:'data-home="1"',kids:cur.kids.map(kid)}:{c,root:'Class 10',kids:R.map(kid)})}
+function home(){cur=null;suggest();draw()}
+function open3(n){cur=n;$('eg').value=n.x?n.n:n.d>1?full(n):'';box(n);draw()}
+$('top').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.classList.contains('enq'))return;const d=b.dataset;
+ if(d.l){const i=+d.l;likes.has(i)?likes.delete(i):likes.add(i);store.l=[...likes];save();chips();$('likes').children[i].focus({preventScroll:true});if(cur)home();else suggest();return}
+ if(d.home)home();else if(d.id)open3(N[d.id]);else return;
+ if(innerWidth<861&&!b.closest('#labels'))$('crumb').scrollIntoView()});
+document.addEventListener('click',e=>{if(e.target.closest('.enq')){go('career');$('join').scrollIntoView()}});
+chips();
+// Two pages in one file: career and jobs. The hash only mirrors the page, so links can be shared.
+let y0=0;
+function show(j,road){const was=document.body.classList.contains('j');if(j&&!was)y0=scrollY;document.body.classList.toggle('j',j);$('nc').toggleAttribute('aria-current',!j);$('nj').toggleAttribute('aria-current',j);
+ if(j){$('from').textContent='Government forms and private openings in one place.';scrollTo({top:0,behavior:'instant'})}
+ else if(was)scrollTo({top:y0,behavior:'instant'})}
+function go(p,road){show(p=='jobs',road);try{if(location.hash!='#'+p)history.replaceState(null,'','#'+p)}catch(e){}}
+addEventListener('hashchange',()=>show(location.hash=='#jobs'));
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#jobs"],a[href="#career"],.alljobs');if(!a)return;e.preventDefault();const c=a.getAttribute('href')=='#career';if(c)y0=0;go(c?'career':'jobs');if(c)scrollTo({top:0,behavior:'instant'})});
+home();show(location.hash=='#jobs');
+
+// DAILY DATA START: the daily update edits only between DAILY DATA START and DAILY DATA END
+// CHECKED: the last day the government jobs, private jobs and exam dates were really checked, as YYYY-MM-DD
+const CHECKED={gov:'2026-12-28',pvt:'2026-12-28',dates:'2026-12-29'};
+const S='https://www.sahisarkarijobs.in/qualification/10th-pass-matriculation-ssc-jobs/';
+// n posts, t title, w place, q needs, a age text, m min age (0 = not checked), iti, o opens, c closes, u official, f found on
+const J=[
+{n:'35,600',t:'Railway Group D (Level 1)',x:'Short notice came out on 28 December 2026; the full notice is due 4 January 2027. Starting basic pay ₹18,000 a month.',w:'All India',q:'10th pass, ITI or apprenticeship certificate, depending on the post',a:'18 to 33',m:18,o:'2027-01-05',c:'2027-02-03',e:1,u:'https://www.rrbapply.gov.in',f:'https://www.pw.live/news/rrb-group-d-short-notice-2026-27'},
+{n:'6,473',t:'Western Railway apprentice',x:'Merit list, no exam. Fee ₹100; free for SC, ST, PwBD and women.',w:'Western Railway divisions and workshops',q:'10th with 50% marks and ITI, both done by 23 December 2026',a:'15 to under 24',m:15,iti:1,c:'2027-01-23',u:'https://www.rrc-wr.com',f:'https://www.freejobalert.com/articles/rrc-western-railway-apprentice-recruitment-2026-3093774'},
+{n:'1,375',t:'KPTCL Junior Powerman and Station Attendant',x:'Endurance test, then Class 10 marks. Fee can be paid until 1 February 2027.',w:'Karnataka',q:'10th from a school in Karnataka, able to read and write Kannada',a:'18 to 40 (general)',m:18,o:'2027-01-01',c:'2027-01-31',u:'https://kptcl.karnataka.gov.in',f:'https://www.sarkarijobs.com/kptcl-jsa-junior-powerman-recruitment-2027/'},
+{n:'676',t:'Goa SSC multi-tasking staff, driver and others',w:'Goa',q:'Differs by post; 507 are multi-tasking staff',a:'Up to 45',m:0,c:'2027-01-04',u:'https://gssc.goa.gov.in',f:'https://www.adda247.com/exams/goa/goa-ssc-group-c-recruitment-2026/'},
+{n:'178',t:'JKSSB driver and other posts',w:'Jammu and Kashmir',q:'Listed for 10th pass; check each post',m:0,c:'2027-02-17',u:'https://jkssb.nic.in',f:S},
+{n:'143',t:'Madras High Court junior transcriptor and driver',w:'Tamil Nadu',q:'Listed for 10th pass; check each post',m:0,c:'2027-01-27',u:'https://www.mhc.tn.gov.in',f:S},
+{n:'130',t:'JKSSB electrician, plumber and others',w:'Jammu and Kashmir',q:'10th, ITI, diploma or degree, by post',m:0,c:'2027-01-14',u:'https://jkssb.nic.in',f:'https://govjobdesk.com/home/sarkari-jobs/10th-pass-govt-jobs/'},
+{n:'117',t:'Maharashtra RTO vehicle driver',w:'Maharashtra',q:'Listed for 10th pass; check the licence rule',m:0,c:'2027-01-13',u:'https://transport.maharashtra.gov.in',f:S},
+{n:'95',t:'Belagavi District Court peon, typist and others',x:'Peon posts are shortlisted on Class 10 marks.',w:'Karnataka',q:'10th and Kannada for the 72 peon posts',a:'18 to 40 (general)',m:18,c:'2027-01-21',u:'https://belagavi.dcourts.gov.in',f:'https://govtjobsalert.in/belagavi-district-court-recruitment-2026/'},
+{n:'68',t:'NPCIL Kalpakkam trainee, assistant and nurse',w:'Tamil Nadu',q:'Differs by post, from 10th with ITI up to a degree',m:0,iti:1,c:'2027-01-18',u:'https://www.npcilcareers.co.in',f:'https://www.freejobalert.com/articles/npcil-kalpakkam-recruitment-2026-3093793'},
+{n:'28',t:'CSIR-NML technician',w:'All India',q:'10th with ITI',m:0,iti:1,c:'2027-01-08',u:'https://www.nmlindia.org',f:'https://govjobdesk.com/home/sarkari-jobs/10th-pass-govt-jobs/'},
+{n:'23',t:'Raichur District Court typist and peon',w:'Karnataka',q:'10th for peon; check the typist rule',m:0,c:'2027-01-08',u:'https://raichur.dcourts.gov.in',f:S},
+{n:'13',t:'Ramgarh Civil Court peon, orderly and sweeper',w:'Jharkhand (apply offline)',q:'Listed for 10th pass',m:0,c:'2027-01-13',u:'https://ramgarh.dcourts.gov.in',f:S},
+{n:'3,304',t:'Eastern Railway apprentice',w:'West Bengal and other Eastern Railway units',q:'10th with 50% marks and ITI in the trade',a:'15 to 24',m:15,iti:1,x:'Merit list on 10th and ITI marks. No exam.',c:'2027-01-21',u:'https://www.rrcer.org',f:'https://www.pw.live/news/10th-pass-railway-vacancy-2026-apply-apprentice-posts'},
+{n:'1,684',t:'UKSSSC constable, fireman and forest guard',w:'Uttarakhand',q:'10th or 12th, depending on the post',m:0,c:'2026-12-30',u:'https://sssc.uk.gov.in',f:'https://sarkarijobselection.com/govt-job-for-10th-pass/'},
+{n:'186',t:'UKSSSC draftsman, surveyor and cartographer',w:'Uttarakhand',q:'10th with ITI, or diploma, by post',m:0,iti:1,c:'2027-01-07',u:'https://sssc.uk.gov.in',f:'https://sarkarijobselection.com/govt-job-for-10th-pass/'},
+{n:'502',t:'CRPF paramedical staff',w:'All India',q:'Some posts take 10th; many need 12th, a diploma or a degree',m:0,c:'2027-01-30',u:'https://rect.crpf.gov.in',f:'https://govjobdekho.com/'},
+{n:'194',t:'Udupi Zilla Panchayat data entry operator and cleaner',w:'Karnataka',q:'10th or 12th, depending on the post',m:0,c:'2027-01-08',u:'https://udupi.nic.in',f:'https://www.karnatakacareers.org/qualification/10th/'},
+{n:'102',t:'Mandya District Court peon and typist-copyist',w:'Karnataka',q:'Listed for 10th pass; check each post',m:0,c:'2027-01-20',u:'https://mandya.dcourts.gov.in',f:'https://www.karnatakacareers.org/qualification/10th/'},
+{n:'45',t:'Chikkaballapur District Court peon and typist',w:'Karnataka',q:'10th, 12th or diploma, by post',m:0,c:'2027-01-19',u:'https://chikkaballapur.dcourts.gov.in',f:'https://www.karnatakacareers.org/qualification/10th/'},
+{n:'20',t:'Kalimpong ASHA worker',w:'West Bengal',q:'10th pass; check the local residence rule',m:0,c:'2027-01-27',u:'https://kalimpong.gov.in',f:'https://govjobdekho.com/'}];
+const IN='https://to.indeed.com/';
+const PV=[['Office boy','Edit & Silica Institute','Vashi, Navi Mumbai','Maharashtra','2026-12-23','aazy6h8dmtq8'],['Office assistant','Sudarshan Group Of Company','Rajajinagar, Bengaluru','Karnataka','2026-12-23','aavc6j9bb4qc'],['Store and office assistant','iSwift Gadgets','HSR Layout, Bengaluru','Karnataka','2026-12-22','aavdcz2gdddj'],['Helping hand','Vaishnavi Global','Kalyan-Dombivli','Maharashtra','2026-12-22','aa9c4yvgcht9'],['General duty assistant','Apollo Hospitals','Bengaluru','Karnataka','2026-12-21','aaszstmm9x4n'],['Retail sales executive','Tanishq, Bannerghatta Road','Bengaluru','Karnataka','2026-12-16','aa6mvbb48hgv'],['Part-time café staff','Chai Days','Bengaluru','Karnataka','2026-12-15','aas9xy7dxl79'],['Milk delivery rider, part time','Swadesh Milk Products','Lucknow','Uttar Pradesh','2026-12-15','aangn4vsqfk9'],['Helper','Linus Projects (India)','Ambernath','Maharashtra','2026-12-15','aaddfpth6gjy'],['Data entry operator','Panch Industries','Rohini, Delhi','Delhi','2026-12-14','aa787kkgdw72'],['Sweets and bakery counter staff','Mahalaxmi Caterers','Lucknow','Uttar Pradesh','2026-12-13','aavhbdryrrp7'],['Picker and packer','Supree Career Consultants','Kolkata','West Bengal','2026-12-11','aa6jsc7psmcg'],['Office assistant','HR Pro Consulting','Indiranagar, Bengaluru','Karnataka','2026-12-08','aad8vwll4mnv'],['Shop helper, part time','Gifts and Fashion','Kolkata','West Bengal','2026-12-06','aac68jzx4zhn'],['Store assistant','Indus Accessories','Kolkata','West Bengal','2026-12-04','aamm8p7gn4km'],['Lobby assistant','AT BiZ Infra','Lucknow','Uttar Pradesh','2026-12-04','aaxzmt8bqy42'],['Picker and packer','Himalayan Management & Consultancy','Park Street, Kolkata','West Bengal','2026-12-03','aalbnhpnsxyv'],['Retail sales officer','Miniso','Delhi','Delhi','2026-12-01','aah8m7bpjt2l'],['Production helper','VIVID Electromech','Taloja, Navi Mumbai','Maharashtra','2026-11-30','aat7hjm9sfvj'],['Electrical technician and helper','Smart Tech Bharat Systems','Mumbai','Maharashtra','2026-11-28','aahxhqt64tlb'],['Bell boy','Radisson Hotel Group','Delhi','Delhi','2026-11-21','aa49n77dzpbr']];
+// who: 0 Class 10 students, 1 after Class 12. from, to, label, note, site
+const DT=[[0,'2027-02-16','2027-03-09','CBSE Class 10 board exam','Maths is on 17 February and English on 26 February.','https://www.cbse.gov.in'],[0,'2026-12-01','2027-04-20','UP Polytechnic (JEECUP) form','For diploma admission in Uttar Pradesh. The exam is 7 to 15 May 2027.','https://jeecup.admissions.nic.in'],[0,'2027-05-07','2027-05-15','UP Polytechnic (JEECUP) exam','Results are expected in late May.','https://jeecup.admissions.nic.in'],[0,'2027-01-05','2027-02-03','Railway Group D form (expected)','35,600 posts for 10th pass, age 18 to 33.','https://www.rrbapply.gov.in'],[1,'2027-01-20','2027-01-28','JEE Main, session 1','For engineering, after or during Class 12.','https://jeemain.nta.nic.in'],[1,'2027-04-02','2027-04-07','JEE Main, session 2','A second chance in the same year.','https://jeemain.nta.nic.in'],[1,'2027-04-11','2027-04-11','NDA 1 exam','The form has closed.','https://upsc.gov.in'],[1,'2027-05-12','2027-06-01','NDA 2 form','The exam is on 19 September 2027.','https://upsc.gov.in']];
+// DAILY DATA END
+const D=s=>{const[y,m,d]=s.split('-');return new Date(y,m-1,d)},now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const left=s=>Math.round((D(s)-today)/864e5),fmt=s=>D(s).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+{const f=s=>D(s).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+$('dl').innerHTML=DT.filter(d=>left(d[2])>=0).sort((a,b)=>D(a[1])-D(b[1])).slice(0,6).map(d=>{const a=left(d[1]),z=left(d[2]);return`<div class="dt"><b>${d[1]==d[2]?f(d[1]):f(d[1])+' to '+f(d[2])}</b><div><a href="${d[5]}">${d[3]}</a></div><span>${a>0?`In ${a} ${a==1?'day':'days'}`:z?`${z} ${z==1?'day':'days'} left`:'Last day'}</span></div>`}).join('')}
+const A=['Any age','Under 18','18 or older'],Q=['Any','10th only','10th and ITI'],T3=['Government','Private','Saved'];
+const esc=t=>t.replace(/&/g,'&amp;');
+const ALL=[...J.map(j=>({...j,st:/All India|Railway/.test(j.w)?'All India':j.w.split(' (')[0]})),...PV.map(p=>({pv:1,t:p[0],co:p[1],w:p[2],st:p[3],d:p[4],u:IN+p[5]}))].map(j=>({...j,id:j.pv?j.u:j.t}));
+let fa=store.fa||0,fq=store.fq||0,tab=store.tab||0,saved=new Set(store.s||[]);
+const num=j=>+(j.n||'0').replace(/,/g,''),open_=j=>j.pv||left(j.c)>=0;
+$('js').innerHTML='<option value="">All states</option>'+[...new Set(ALL.map(j=>j.st))].filter(x=>x!='All India').sort().map(x=>`<option>${x}</option>`).join('');
+function jobs(){const q=$('jq').value.trim().toLowerCase(),S2=$('js').value,cnt=[ALL.filter(j=>!j.pv&&open_(j)).length,PV.length,ALL.filter(j=>saved.has(j.id)&&open_(j)).length];
+ $('tabs').innerHTML=T3.map((x,i)=>btn(`${x} (${cnt[i]})`,i==tab,i)).join('');$('fa').innerHTML=A.map((x,i)=>btn(x,i==fa,i)).join('');$('fq').innerHTML=Q.map((x,i)=>btn(x,i==fq,i)).join('');$('gf').style.display=tab==0?'':'none';
+ const v=ALL.filter(j=>open_(j)&&(tab==2?saved.has(j.id):tab==1?j.pv:!j.pv)&&(!S2||j.st==S2||j.st=='All India')&&(!q||[j.t,j.w,j.st,j.q,j.co].join(' ').toLowerCase().includes(q))&&(tab||((fa!=1||(j.m&&j.m<18))&&(fq!=1||!j.iti))))
+ .sort((a,b)=>$('jo').value=='1'?num(b)-num(a):a.pv&&b.pv?D(b.d)-D(a.d):a.pv?1:b.pv?-1:D(a.c)-D(b.c));
+ $('count').textContent=v.length?`${v.length} ${v.length==1?'job':'jobs'} found`:tab==2&&!saved.size?'Nothing saved yet. Tap Save on any job to keep it here.':tab==0&&fa==1?'None of these are confirmed open to you yet. Most government posts start at 18, so use the time for Class 12, a diploma or an ITI trade.':'No jobs match. Clear the search or choose All states.';
+ $('note').textContent=tab==1?'Found on Indeed on '+fmt(CHECKED.pvt)+' by searching "10th pass". Each employer sets its own rules, and jobs can fill at any time.':tab==0?'Checked on '+fmt(CHECKED.gov)+' on job-news sites. Closed forms disappear by themselves.':'';
+ $('list').innerHTML=v.map(j=>{const sv=saved.has(j.id),b=`<button type="button" data-s="${j.id}" aria-pressed="${sv}">${sv?'Saved':'Save'}</button>`;
+  if(j.pv)return`<div class="job"><div class="n" style="font-size:20px">Private</div><div><h3>${j.t}</h3><small>${esc(j.co)}</small></div><div>${j.w}<small>${j.st}</small></div><div><small style="margin:0">Posted ${fmt(j.d)}</small><div class="act"><a href="${j.u}">Apply</a>${b}</div></div></div>`;
+  const k=left(j.c),o=j.o?left(j.o):0;return`<div class="job"><div class="n">${j.n}<small>posts</small></div><div><h3>${j.t}</h3><small>${j.w}</small>${j.x?`<small>${j.x}</small>`:''}</div><div>${j.q}<small>Age: ${j.a||'see the official notice'}</small><small><a href="${j.f}">Where we found it</a></small></div><div><span class="due ${k<=10?'soon':''}">${o>0?`Opens in ${o} ${o==1?'day':'days'}`:k==0?'Closes today':`${k} ${k==1?'day':'days'} left`}</span><small>Last date ${fmt(j.c)}${j.e?' (expected)':''}</small><div class="act"><a href="${j.u}">Official site</a>${b}</div></div></div>`}).join('');
+}
+const pickr=(id,f)=>$(id).onclick=e=>{const b=e.target.closest('button');if(b){f(+b.dataset.i);save();jobs();$(id).children[b.dataset.i].focus()}};
+pickr('tabs',i=>tab=store.tab=i);pickr('fa',i=>fa=store.fa=i);pickr('fq',i=>fq=store.fq=i);
+$('jq').oninput=$('js').onchange=$('jo').onchange=jobs;
+$('list').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const i=b.dataset.s;saved.has(i)?saved.delete(i):saved.add(i);store.s=[...saved];save();jobs();const n=[...document.querySelectorAll('#list [data-s]')].find(x=>x.dataset.s==i);if(n)n.focus()};
+jobs();
+// keep typed searches when the page reloads for a new version
+const F=['jq','js','jo','en','ec','eg','eq'];window.claude?.hot?.snapshot?.(()=>Object.fromEntries(F.map(i=>[i,$(i).value])));
+window.claude?.hot?.ready?.(d=>{F.forEach(i=>{if(d&&d[i])$(i).value=d[i]});jobs()});
+
+// Where Submit goes. No phone number or email belongs in this file: everyone who opens the page can read it.
+// url: the Google Form's public link ending in /viewform. ids: its entry numbers for name, class, interest, question
+const FORM={url:'',ids:[]};
+$('send').textContent='Submit';
+const msg=()=>`Hello 10Vijunction, I need free career guidance.\nName: ${$('en').value.trim()}\nClass: ${$('ec').value}\nInterested in: ${$('eg').value.trim()||'Not decided yet'}\nQuestion: ${$('eq').value.trim()||'Please guide me'}`;
+$('ck').textContent='Exam dates last checked '+fmt(CHECKED.dates)+'.';
+$('ef').onsubmit=e=>{e.preventDefault();if(!$('en').value.trim()){$('em').textContent='Write the student name first.';$('en').focus();return}
+ // Submit opens the Google Form with the answers filled in. The page stores nothing, so it never claims the question was received
+ const p=document.createElement('p'),b=document.createElement(FORM.url?'a':'button');
+ if(FORM.url){const q=new URLSearchParams({usp:'pp_url'});['en','ec','eg','eq'].forEach((k,n)=>{if(FORM.ids[n])q.set('entry.'+FORM.ids[n],$(k).value.trim())});b.href=FORM.url+'?'+q;b.target='_blank';b.rel='noopener';b.textContent='Open the form';b.className='wa';p.textContent='Your answers are filled in on the next page. Press Submit there to finish. If it did not open, use this button.';p.style.marginBottom='10px';$('em').replaceChildren(p,b);b.click()}
+ else{p.textContent='Not sent. Questions are not open yet, please try again soon.';$('em').replaceChildren(p)}};
+// 3D tree. Each level grows as its own tree: the root is where you are, the branches are your next choices.
+try{
+const T=THREE,st=$('stage'),lab=$('labels'),re=new T.WebGLRenderer({antialias:true}),small=innerWidth<700,dpr=Math.min(devicePixelRatio,small?1.5:2);re.setPixelRatio(dpr);re.setClearColor(0x080b1f);st.prepend(re.domElement);
+const sc=new T.Scene(),cam=new T.PerspectiveCamera(38,1,.1,100),V=(x,y,z)=>new T.Vector3(x,y,z),basic=(c,k=1)=>new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(k)});
+const lg=new T.OctahedronGeometry(.12);lg.scale(.62,1.15,.3);
+let now=null,old=null,W=1,H=1,yaw=0,run=0,seen=true;const v=V();
+function tube(g,pts,c,r0,r1){const cv=new T.CatmullRomCurve3(pts),N=80,G=new T.TubeGeometry(cv,N,r0,7),P=G.attributes.position,o=V();
+ for(let k=0;k<=N;k++){cv.getPointAt(k/N,o);const w=1+(r1/r0-1)*k/N;for(let j=0;j<8;j++){const x=k*8+j;P.setXYZ(x,o.x+(P.getX(x)-o.x)*w,o.y+(P.getY(x)-o.y)*w,o.z+(P.getZ(x)-o.z)*w)}}
+ g.up.add(new T.Mesh(G,basic(c)));g.tubes.push(G);g.curves.push(cv)}
+function crown(g,p,c,n,sx,sy){const m=new T.InstancedMesh(lg,basic(c,.55),n),d=new T.Object3D();for(let k=0;k<n;k++){const y=1-2*(k+.5)/n,q=Math.sqrt(1-y*y),t=k*2.39996,s=.55+.45*((k*37%n)/n);d.position.set(Math.cos(t)*q*sx*s,y*sy*s,Math.sin(t)*q*sx*.7*s);d.rotation.set(k*1.3,k*2.1,k*.7);d.scale.setScalar(.6+(k*53%n)/n*.7);d.updateMatrix();m.setMatrixAt(k,d.matrix)}
+ m.position.copy(p);m.frustumCulled=false;g.up.add(m);g.crowns.push(m);const b=new T.Mesh(new T.IcosahedronGeometry(.13,1),basic(c));b.position.copy(p);g.up.add(b);g.crowns.push(b)}
+const roots=(s,S)=>{const a=s/S*Math.PI*2+.4;return[V(Math.cos(a)*1.25,.03,Math.sin(a)*1.25),V(Math.cos(a+.25)*.62,.1,Math.sin(a+.25)*.62),V(Math.cos(a+.7)*.36,.45,Math.sin(a+.7)*.36)]};
+grow=d=>{if(old)drop(old);old=now;if(old)old.end=performance.now();const g={up:new T.Group(),dn:new T.Group(),tubes:[],curves:[],crowns:[],at:[],t0:performance.now()};g.dn.scale.y=-.3;sc.add(g.dn,g.up);
+ if(d.path){const m=d.path.length,mid=t=>V(Math.sin(t*Math.PI*2.2)*.42,.35+t*5.35,0);
+  for(let s=0;s<5;s++){const a0=s/5*Math.PI*2,p=roots(s,5);for(let k=1;k<=14;k++){const t=k/14,q=mid(t),a=a0+t*7;p.push(V(q.x+Math.cos(a)*.24*(1-t*.75),q.y,Math.sin(a)*.24*(1-t*.75)))}tube(g,p,new T.Color(d.c).offsetHSL((s-2)*.035,0,0),.065,.03)}
+  g.at=d.path.map((_,k)=>mid(k/(m-1)));g.at[0].y=.25;g.at.slice(1,-1).forEach(p=>{const b=new T.Mesh(new T.TorusGeometry(.34,.035,8,28),basic('#ffffff',.9));b.rotation.x=1.4;b.position.copy(p);g.up.add(b);g.crowns.push(b)});crown(g,g.at[m-1],d.c,small?90:150,1.7,1);
+  lab.innerHTML=d.path.map((t,k)=>`<span class="${k==m-1?'end':''}" style="--k:${k?d.c:'#c8ff3d'}">${t}</span>`).join('')}
+ else{const n=d.kids.length,odd=n%2,rows=Math.ceil(n/2),top=rows>3?5.55:rows>2?5.35:rows>1?5:4.6,gap=rows>3?1.12:rows>2?1.3:1.55;
+  // reading order: top row first, left then right; an odd count puts the first one at the top centre
+  const tip=d.kids.map((_,k)=>{if(odd&&!k)return V(0,top,0);const e=odd?k+1:k,row=e>>1,sd=e%2?1:-1;return V(sd*(1.45+Math.min(row,3)*(rows>1?.27:0)+(rows==1?.4:0)),top-row*gap,row%2?.45:-.35)});
+  const col=d.kids.map((k,i)=>k.c||'#'+new T.Color(d.c).offsetHSL((i-(n-1)/2)*.035,0,0).getHexString()),S=Math.max(n,6);
+  for(let s=0;s<S;s++){const k=s%n,e=tip[k],hb=Math.max(.95,e.y-1.45),a=s/S*6.28,w=s>=n?.22:0,p=roots(s,S);for(let y=1;y<hb;y+=.8)p.push(V(Math.cos(a+1.1+y)*.25,y,Math.sin(a+1.1+y)*.25));p.push(V(e.x*.13+w*.3,hb+.1,e.z*.2),V(e.x*.58+w,e.y-.42,e.z*.7),e.clone());tube(g,p,col[k],.075,.028)}
+  tip.forEach((e,k)=>crown(g,e,col[k],small?46:80,n>5?1.02:1.25,n>5?.62:.8));g.at=[V(0,.15,.9),...tip];
+  lab.innerHTML=(d.up?`<button type="button" class="rt" ${d.up} style="--k:${d.c}" aria-label="Close ${d.root} and go back">\u2212 ${d.root}</button>`:`<span class="rt" style="--k:${d.c}">${d.root}</span>`)+d.kids.map((k,i)=>`<button type="button" ${k.a} style="--k:${col[i]}">${k.t}</button>`).join('')}
+ g.dots=g.curves.map((_,k)=>{const m=new T.Mesh(new T.SphereGeometry(.06,8,6),basic('#ffffff',.9));m.visible=false;g.up.add(m);return m});
+ lab.classList.remove('on');now=g;shape(g,still?1:0);wake()};
+function drop(g){sc.remove(g.up,g.dn);g.up.traverse(m=>{if(m.isMesh){if(m.geometry!=lg)m.geometry.dispose();m.material.dispose()}});g.dn.traverse(m=>{if(m.isMesh)m.material.dispose()})}
+// growth: strands climb first, then the leaves open
+function shape(g,t){const a=Math.min(1,t/.75),b=Math.max(0,Math.min(1,(t-.6)/.4));g.tubes.forEach(G=>G.setDrawRange(0,Math.floor(80*a)*7*6));const e=b*(2-b);g.crowns.forEach(m=>m.scale.setScalar(Math.max(.001,e)))}
+let fx=null;if(T.UnrealBloomPass){const RT=re.capabilities.isWebGL2&&T.WebGLMultisampleRenderTarget;fx=new T.EffectComposer(re,RT?new RT(4,4,{format:T.RGBAFormat}):undefined);fx.setPixelRatio(dpr);fx.addPass(new T.RenderPass(sc,cam));fx.addPass(new T.UnrealBloomPass(new T.Vector2(256,256),.45,.35,.3))}
+function frame(){const ms=performance.now(),t=still?1:Math.min(1,(ms-now.t0)/1300);
+ if(old){const k=still?1:(ms-old.end)/260;if(k>=1){drop(old);old=null}else{old.up.scale.setScalar(1-k);old.dn.scale.set(1-k,-.3*(1-k),1-k)}}
+ if(!now.full){shape(now,t);if(t>.7)lab.classList.add('on');now.full=t>=1}
+ now.dots.forEach((m,k)=>{m.visible=t>=1;now.curves[k].getPoint(still?.6:(ms/4200+k*.29)%1,m.position)});
+ const d=Math.max(7.3/.689,6.1/(.689*cam.aspect)),y=yaw+(still?0:Math.sin(ms/2600)*.05);cam.position.set(Math.sin(y)*d,3.7,Math.cos(y)*d);cam.lookAt(0,2.95,0);fx?fx.render():re.render(sc,cam);
+ const box=[];[...lab.children].forEach((b,k)=>{v.copy(now.at[k]).project(cam);const w=b.offsetWidth,h=b.offsetHeight,x=Math.min(W-w-2,Math.max(2,(v.x+1)/2*W-w/2)),y0=Math.min(H-h-2,Math.max(2,(1-v.y)/2*H-h/2));let y=y0,ok=0;for(let n=0;n<40&&!ok;n++){y=y0+(n%2?-1:1)*Math.ceil(n/2)*5;ok=y>=2&&y+h<=H-2&&!box.some(q=>x<q[2]+4&&x+w>q[0]-4&&y<q[3]+4&&y+h>q[1]-4)}if(!ok)y=y0;box.push([x,y,x+w,y+h]);b.style.transform=`translate(${x}px,${y}px)`})}
+function tick(){run=0;if(W>1&&now)frame();if((!still&&seen)||old)wake()}
+const wake=()=>{if(!run)run=requestAnimationFrame(tick)};
+const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)wake()});io.observe(st);
+const size=()=>{W=st.clientWidth;H=st.clientHeight;if(!W)return;re.setSize(W,H);if(fx)fx.setSize(W,H);cam.aspect=W/H;cam.updateProjectionMatrix();if(now)frame()};
+draw();const ro=new ResizeObserver(size);ro.observe(st);if(document.fonts)document.fonts.ready.then(wake);
+let dn=null;const c=re.domElement;c.onpointerdown=e=>{dn=e.clientX;c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(dn===null)return;yaw=Math.max(-.7,Math.min(.7,yaw-(e.clientX-dn)*.006));dn=e.clientX;wake()};c.onpointerup=c.onpointercancel=()=>dn=null;
+}catch(e){$('stage').style.display='none';flat3=true;home()}
+}
+</script>
+</body></html>
