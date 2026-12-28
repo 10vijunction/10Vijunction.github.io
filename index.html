@@ -67,7 +67,7 @@ body:not(.j) #jobs,body.j>.band:not(#jobs):not(footer){display:none}
 #ef{display:grid;gap:12px}.pv{white-space:pre-line;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;user-select:text}.wa{display:inline-block;background:var(--sun);color:#080b1f;font-weight:700;text-decoration:none;border-radius:999px;padding:12px 20px}#send{display:inline-block;background:var(--sun);color:#080b1f;border-color:var(--sun);min-height:50px;font-size:17px}
 </style>
 <section class="band" id="join"><div class="in"><h2>Free career guidance</h2><p style="margin-top:6px">Confused about what to choose after Class 10? Ask us. It costs nothing.</p><div class="jg">
-<form id="ef"><label>Student name<input id="en" autocomplete="name"></label><label>Class<select id="ec"><option>Class 9</option><option selected>Class 10</option><option>Class 11</option><option>Class 12</option><option>Class 12 passed</option></select></label><label>Interested in<input id="eg" placeholder="Pick from the tree, or type here"></label><label>Your question<input id="eq" placeholder="Which stream should I take?"></label><button type="submit" id="send"></button><div id="em" aria-live="polite"></div></form></div></div></section>
+<form id="ef"><label>Student name<input id="en" autocomplete="name"></label><label>Class<select id="ec"><option>Class 9</option><option selected>Class 10</option><option>Class 11</option><option>Class 12</option><option>Class 12 passed</option></select></label><label>Interested in<input id="eg" placeholder="Pick from the tree, or type here"></label><label>Your question<input id="eq" placeholder="Which stream should I take?"></label><label>Phone number of parent or student, for the reply<input id="ep" type="tel" inputmode="tel" autocomplete="tel"></label><input type="checkbox" id="bot" tabindex="-1" aria-hidden="true" style="display:none"><button type="submit" id="send">Submit</button><p style="font-size:14px;color:var(--soft)">Your answers are emailed to 10Vijunction through Web3Forms and are not shown on this site. Under 18? Ask a parent first.</p><div id="em" aria-live="polite"></div></form></div></div></section>
 
 <style>
 #jobs{padding-top:34px}@media(max-width:700px){#jobs{padding-top:22px}#tabs{gap:6px}#tabs button{font-size:15px!important;padding:8px 10px}}
@@ -77,6 +77,8 @@ summary{cursor:pointer;font-weight:700;min-height:44px;padding:9px 0;color:var(-
 .filters{display:flex;flex-wrap:wrap;gap:14px 32px}.filters p{font-weight:700;margin-bottom:6px}
 .job{display:grid;grid-template-columns:104px minmax(0,1.5fr) minmax(0,1.3fr) 236px;gap:8px 24px;padding:20px 0;border-top:1px solid var(--line);align-items:start}
 .job .n{font:400 28px/1.1 "Tilt Neon",sans-serif;color:var(--cy)}.job small{display:block;font-size:14px;color:var(--soft);font-family:Mukta,sans-serif;line-height:1.4;margin-top:3px}
+.job .rb{color:var(--sun)}.adz{display:inline-block;min-width:124px;min-height:26px;margin-top:9px;font-size:15px;line-height:26px;color:var(--soft)}
+.nw{border-top:1px solid var(--line);padding:13px 0}.nw a{font-weight:600;font-size:18px;overflow-wrap:anywhere}.nw small{display:block;color:var(--soft);font-size:14px;margin-top:3px}
 .job .due{font-weight:700;font-size:18px}.job .soon{color:var(--hot)}.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .act a{background:var(--hot);color:#080b1f;font-weight:700;text-decoration:none;border-radius:999px;min-height:44px;padding:10px 18px;line-height:24px}
 #how{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}#how li{border-top:6px solid var(--cy);padding-top:12px}
@@ -303,42 +305,58 @@ const D=s=>{const[y,m,d]=s.split('-');return new Date(y,m-1,d)},now=new Date(),t
 const left=s=>Math.round((D(s)-today)/864e5),fmt=s=>D(s).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
 {const f=s=>D(s).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
 $('dl').innerHTML=DT.filter(d=>left(d[2])>=0).sort((a,b)=>D(a[1])-D(b[1])).slice(0,6).map(d=>{const a=left(d[1]),z=left(d[2]);return`<div class="dt"><b>${d[1]==d[2]?f(d[1]):f(d[1])+' to '+f(d[2])}</b><div><a href="${d[5]}">${d[3]}</a></div><span>${a>0?`In ${a} ${a==1?'day':'days'}`:z?`${z} ${z==1?'day':'days'} left`:'Last day'}</span></div>`}).join('')}
-const A=['Any age','Under 18','18 or older'],Q=['Any','10th only','10th and ITI'],T3=['Government','Private','Saved'];
-const esc=t=>t.replace(/&/g,'&amp;');
-const ALL=[...J.map(j=>({...j,st:/All India|Railway/.test(j.w)?'All India':j.w.split(' (')[0]})),...PV.map(p=>({pv:1,t:p[0],co:p[1],w:p[2],st:p[3],d:p[4],u:IN+p[5]}))].map(j=>({...j,id:j.pv?j.u:j.t}));
-let fa=store.fa||0,fq=store.fq||0,tab=store.tab||0,saved=new Set(store.s||[]);
-const num=j=>+(j.n||'0').replace(/,/g,''),open_=j=>j.pv||left(j.c)>=0;
-$('js').innerHTML='<option value="">All states</option>'+[...new Set(ALL.map(j=>j.st))].filter(x=>x!='All India').sort().map(x=>`<option>${x}</option>`).join('');
-function jobs(){const q=$('jq').value.trim().toLowerCase(),S2=$('js').value,cnt=[ALL.filter(j=>!j.pv&&open_(j)).length,PV.length,ALL.filter(j=>saved.has(j.id)&&open_(j)).length];
- $('tabs').innerHTML=T3.map((x,i)=>btn(`${x} (${cnt[i]})`,i==tab,i)).join('');$('fa').innerHTML=A.map((x,i)=>btn(x,i==fa,i)).join('');$('fq').innerHTML=Q.map((x,i)=>btn(x,i==fq,i)).join('');$('gf').style.display=tab==0?'':'none';
+const A=['Any age','Under 18','18 or older'],Q=['Any','10th only','10th and ITI'],T3=['Government','Private','Saved','New daily'];
+// news.json is rewritten every day by the GitHub robot in .github/workflows/daily.yml. The tab appears once it exists
+let NEWS=null;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// the hand-checked lists, joined with whatever the robot found. Robot text is escaped here, once
+let ALL=[];const URLOK=u=>/^https:\/\/[^\s"'<>]+$/.test(u||''),DAY=d=>/^\d{4}-\d\d-\d\d$/.test(d||'');
+function build(){const g=J.map(j=>({...j,st:/All India|Railway/.test(j.w)?'All India':j.w.split(' (')[0],id:j.t})),p=PV.map(p=>({pv:1,t:p[0],co:esc(p[1]),w:p[2],st:p[3],d:p[4],u:IN+p[5],id:IN+p[5]}));
+ const ag=((NEWS&&NEWS.gov)||[]).filter(a=>a&&a.t&&/^[\d,]+$/.test(a.n)&&DAY(a.c)&&URLOK(a.u)&&URLOK(a.f)&&!J.some(j=>j.f==a.f||(j.n==a.n&&j.c==a.c))).map(a=>({auto:1,n:a.n,t:esc(a.t),w:esc(a.w),st:esc(a.st),q:esc(a.q),a:a.a?esc(a.a):'',m:+a.m||0,iti:a.iti?1:0,o:DAY(a.o)?a.o:undefined,c:a.c,u:a.u,f:a.f,id:a.f}));
+ const ap=((NEWS&&NEWS.pvt)||[]).filter(a=>a&&a.t&&DAY(a.d)&&URLOK(a.u)).map(a=>({pv:1,auto:1,t:esc(a.t),co:esc(a.co||''),w:esc(a.w||''),st:esc(a.st||''),d:a.d,u:esc(a.u),id:'adz'+esc(a.id)}));
+ ALL=[...g,...ag,...(ap.length?ap:p)];const v=$('js').value;$('js').innerHTML='<option value="">All states</option>'+[...new Set(ALL.map(j=>j.st))].filter(x=>x&&x!='All India').sort().map(x=>`<option>${x}</option>`).join('');$('js').value=v;if($('js').selectedIndex<0)$('js').value=''}
+let fa=store.fa||0,fq=store.fq||0,tab=Math.min(store.tab||0,2),saved=new Set(store.s||[]);
+const num=j=>+(j.n||'0').replace(/,/g,''),open_=j=>j.pv?left(j.d)>=-45:left(j.c)>=0;
+build();
+function jobs(){const q=$('jq').value.trim().toLowerCase(),S2=$('js').value,cnt=[ALL.filter(j=>!j.pv&&open_(j)).length,ALL.filter(j=>j.pv&&open_(j)).length,ALL.filter(j=>saved.has(j.id)&&open_(j)).length,NEWS?NEWS.items.length:0];
+ $('tabs').innerHTML=T3.slice(0,NEWS?4:3).map((x,i)=>btn(`${x} (${cnt[i]})`,i==tab,i)).join('');$('fa').innerHTML=A.map((x,i)=>btn(x,i==fa,i)).join('');$('fq').innerHTML=Q.map((x,i)=>btn(x,i==fq,i)).join('');$('gf').style.display=tab==0?'':'none';
+ $('bar').children[1].style.display=$('bar').children[2].style.display=tab==3?'none':'';
+ if(tab==3){const v=NEWS.items.filter(n=>!q||n.t.toLowerCase().includes(q));$('count').textContent=v.length?`${v.length} new ${v.length==1?'notice':'notices'}`:'No new notice matches.';$('note').textContent='Collected by a robot from FreeJobAlert on '+fmt(NEWS.updated)+'. Nobody has checked these. Confirm every detail on the official site before you apply or pay.';
+  $('list').replaceChildren(...v.map(n=>{const d=document.createElement('div'),a=document.createElement('a'),m=document.createElement('small');d.className='nw';a.href=/^https:\/\//.test(n.l)?n.l:'#';a.target='_blank';a.rel='noopener';a.textContent=n.t;m.textContent=fmt(n.d);d.append(a,m);return d}));return}
  const v=ALL.filter(j=>open_(j)&&(tab==2?saved.has(j.id):tab==1?j.pv:!j.pv)&&(!S2||j.st==S2||j.st=='All India')&&(!q||[j.t,j.w,j.st,j.q,j.co].join(' ').toLowerCase().includes(q))&&(tab||((fa!=1||(j.m&&j.m<18))&&(fq!=1||!j.iti))))
  .sort((a,b)=>$('jo').value=='1'?num(b)-num(a):a.pv&&b.pv?D(b.d)-D(a.d):a.pv?1:b.pv?-1:D(a.c)-D(b.c));
  $('count').textContent=v.length?`${v.length} ${v.length==1?'job':'jobs'} found`:tab==2&&!saved.size?'Nothing saved yet. Tap Save on any job to keep it here.':tab==0&&fa==1?'None of these are confirmed open to you yet. Most government posts start at 18, so use the time for Class 12, a diploma or an ITI trade.':'No jobs match. Clear the search or choose All states.';
- $('note').textContent=tab==1?'Found on Indeed on '+fmt(CHECKED.pvt)+' by searching "10th pass". Each employer sets its own rules, and jobs can fill at any time.':tab==0?'Checked on '+fmt(CHECKED.gov)+' on job-news sites. Closed forms disappear by themselves.':'';
+ const ag=NEWS&&ALL.some(j=>j.auto&&!j.pv),ap=ALL.some(j=>j.auto&&j.pv);
+ $('note').textContent=tab==1?(ap?'Updated automatically on '+fmt(NEWS.updated)+' from Adzuna. Nobody has checked these.':'Found on Indeed on '+fmt(CHECKED.pvt)+'.')+' Each employer sets its own rules. Never pay to get a job.':tab==0?'Main list checked on '+fmt(CHECKED.gov)+'.'+(ag?' Jobs marked "Added automatically" were collected on '+fmt(NEWS.updated)+', so confirm them on the official site.':'')+' Closed forms disappear by themselves.':'';
  $('list').innerHTML=v.map(j=>{const sv=saved.has(j.id),b=`<button type="button" data-s="${j.id}" aria-pressed="${sv}">${sv?'Saved':'Save'}</button>`;
-  if(j.pv)return`<div class="job"><div class="n" style="font-size:20px">Private</div><div><h3>${j.t}</h3><small>${esc(j.co)}</small></div><div>${j.w}<small>${j.st}</small></div><div><small style="margin:0">Posted ${fmt(j.d)}</small><div class="act"><a href="${j.u}">Apply</a>${b}</div></div></div>`;
-  const k=left(j.c),o=j.o?left(j.o):0;return`<div class="job"><div class="n">${j.n}<small>posts</small></div><div><h3>${j.t}</h3><small>${j.w}</small>${j.x?`<small>${j.x}</small>`:''}</div><div>${j.q}<small>Age: ${j.a||'see the official notice'}</small><small><a href="${j.f}">Where we found it</a></small></div><div><span class="due ${k<=10?'soon':''}">${o>0?`Opens in ${o} ${o==1?'day':'days'}`:k==0?'Closes today':`${k} ${k==1?'day':'days'} left`}</span><small>Last date ${fmt(j.c)}${j.e?' (expected)':''}</small><div class="act"><a href="${j.u}">Official site</a>${b}</div></div></div>`}).join('');
+  if(j.pv)return`<div class="job"><div class="n" style="font-size:20px">Private</div><div><h3>${j.t}</h3><small>${j.co}</small></div><div>${j.w}<small>${j.st}</small></div><div><small style="margin:0">Posted ${fmt(j.d)}</small><div class="act"><a href="${j.u}">Apply</a>${b}</div>${j.auto?'<a class="adz" href="https://www.adzuna.in">Jobs by Adzuna</a>':''}</div></div>`;
+  const k=left(j.c),o=j.o?left(j.o):0;return`<div class="job"><div class="n">${j.n}<small>posts</small></div><div><h3>${j.t}</h3><small>${j.w}</small>${j.auto?'<small class="rb">Added automatically, not checked</small>':''}${j.x?`<small>${j.x}</small>`:''}</div><div>${j.q}<small>Age: ${j.a||'see the official notice'}</small><small><a href="${j.f}">Where we found it</a></small></div><div><span class="due ${k<=10?'soon':''}">${o>0?`Opens in ${o} ${o==1?'day':'days'}`:k==0?'Closes today':`${k} ${k==1?'day':'days'} left`}</span><small>Last date ${fmt(j.c)}${j.e?' (expected)':''}</small><div class="act"><a href="${j.u}">Official site</a>${b}</div></div></div>`}).join('');
 }
 const pickr=(id,f)=>$(id).onclick=e=>{const b=e.target.closest('button');if(b){f(+b.dataset.i);save();jobs();$(id).children[b.dataset.i].focus()}};
 pickr('tabs',i=>tab=store.tab=i);pickr('fa',i=>fa=store.fa=i);pickr('fq',i=>fq=store.fq=i);
 $('jq').oninput=$('js').onchange=$('jo').onchange=jobs;
 $('list').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const i=b.dataset.s;saved.has(i)?saved.delete(i):saved.add(i);store.s=[...saved];save();jobs();const n=[...document.querySelectorAll('#list [data-s]')].find(x=>x.dataset.s==i);if(n)n.focus()};
 jobs();
+// read the robot's file: straight from the repository on github.io, since that copy is always the newest
+{const h=location.hostname.match(/^([\w-]+)\.github\.io$/i),p=location.pathname.split('/')[1],u=['news.json'];if(h)u.unshift(`https://raw.githubusercontent.com/${h[1]}/${p&&!/\.html$/.test(p)?p:h[0]}/main/news.json`);
+(async()=>{for(const x of u)try{const z=await fetch(x,{cache:'no-store'});if(!z.ok)continue;const d=await z.json();if(Array.isArray(d.items)&&/^\d{4}-\d\d-\d\d$/.test(d.updated)){NEWS={updated:d.updated,gov:d.gov||[],pvt:d.pvt||[],items:d.items.filter(n=>n&&typeof n.t=='string'&&typeof n.l=='string'&&/^\d{4}-\d\d-\d\d$/.test(n.d))};build();jobs();return}}catch(e){}})()}
 // keep typed searches when the page reloads for a new version
 const F=['jq','js','jo','en','ec','eg','eq'];window.claude?.hot?.snapshot?.(()=>Object.fromEntries(F.map(i=>[i,$(i).value])));
 window.claude?.hot?.ready?.(d=>{F.forEach(i=>{if(d&&d[i])$(i).value=d[i]});jobs()});
 
-// Where Submit goes. No phone number or email belongs in this file: everyone who opens the page can read it.
-// url: the Google Form's public link ending in /viewform. ids: its entry numbers for name, class, interest, question
-const FORM={url:'',ids:[]};
-$('send').textContent='Submit';
-const msg=()=>`Hello 10Vijunction, I need free career guidance.\nName: ${$('en').value.trim()}\nClass: ${$('ec').value}\nInterested in: ${$('eg').value.trim()||'Not decided yet'}\nQuestion: ${$('eq').value.trim()||'Please guide me'}`;
+// Submit emails the answers through web3forms.com. The key is in the file key.txt beside this page.
+// That key is allowed to be public; the email address behind it is not shown anywhere.
+let KEY='';fetch('key.txt',{cache:'no-store'}).then(x=>x.ok?x.text():'').then(t=>{const m=t.match(/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}/i);if(m)KEY=m[0]}).catch(()=>{});
 $('ck').textContent='Exam dates last checked '+fmt(CHECKED.dates)+'.';
-$('ef').onsubmit=e=>{e.preventDefault();if(!$('en').value.trim()){$('em').textContent='Write the student name first.';$('en').focus();return}
- // Submit opens the Google Form with the answers filled in. The page stores nothing, so it never claims the question was received
- const p=document.createElement('p'),b=document.createElement(FORM.url?'a':'button');
- if(FORM.url){const q=new URLSearchParams({usp:'pp_url'});['en','ec','eg','eq'].forEach((k,n)=>{if(FORM.ids[n])q.set('entry.'+FORM.ids[n],$(k).value.trim())});b.href=FORM.url+'?'+q;b.target='_blank';b.rel='noopener';b.textContent='Open the form';b.className='wa';p.textContent='Your answers are filled in on the next page. Press Submit there to finish. If it did not open, use this button.';p.style.marginBottom='10px';$('em').replaceChildren(p,b);b.click()}
- else{p.textContent='Not sent. Questions are not open yet, please try again soon.';$('em').replaceChildren(p)}};
+$('ef').onsubmit=async e=>{e.preventDefault();const say=t=>$('em').textContent=t,need=(k,t)=>{if($(k).value.trim())return false;say(t);$(k).focus();return true};
+ if(need('en','Write the student name first.')||need('eq','Write your question.'))return;
+ if($('ep').value.replace(/\D/g,'').length<10){say('Write a 10-digit phone number so we can reply.');$('ep').focus();return}
+ if(!KEY){say('Not sent. Questions are not open yet, please try again soon.');return}
+ $('send').disabled=true;$('send').textContent='Sending';say('');
+ try{const x=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,subject:'10Vijunction: question from '+$('en').value.trim(),from_name:'10Vijunction website',botcheck:$('bot').checked,Student:$('en').value.trim(),Class:$('ec').value,'Interested in':$('eg').value.trim()||'Not decided yet',Question:$('eq').value.trim(),Phone:$('ep').value.trim()})}),d=await x.json();
+  if(!x.ok||!d.success)throw 0;say('Sent! We will reply on the phone number you gave.');['en','eq','ep'].forEach(k=>$(k).value='')}
+ catch(x){say('Not sent. Check your internet and press Submit again. Your answers are still here.')}
+ $('send').disabled=false;$('send').textContent='Submit'};
 // 3D tree. Each level grows as its own tree: the root is where you are, the branches are your next choices.
 try{
 const T=THREE,st=$('stage'),lab=$('labels'),re=new T.WebGLRenderer({antialias:true}),small=innerWidth<700,dpr=Math.min(devicePixelRatio,small?1.5:2);re.setPixelRatio(dpr);re.setClearColor(0x080b1f);st.prepend(re.domElement);
