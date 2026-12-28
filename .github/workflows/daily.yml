@@ -1,0 +1,159 @@
+name: Daily job update
+on:
+  schedule:
+    - cron: "20 0,8,14 * * *"   # 5:50 AM, 1:50 PM and 7:50 PM in India
+  workflow_dispatch:             # adds the "Run workflow" button
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect new jobs
+        env:
+          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+        run: |
+          cat > /tmp/update.py <<'PY'
+          import json, os, re, html, time, datetime as dt, urllib.request, urllib.parse, xml.etree.ElementTree as ET
+          from html.parser import HTMLParser
+          from email.utils import parsedate_to_datetime
+
+          FEED = "https://www.freejobalert.com/feed/"
+          IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
+          today = dt.datetime.now(IST).date()
+          TENTH = r"\b10(th)?( ?/ ?| or | )?(pass|class|std)?\b|\b10th\b|matric|\bsslc\b"
+          GOOD = re.compile(r"\b10th\b|matric|\bsslc\b|\b(mts|multi[- ]?tasking|group d|level[- ]?1|constable|peon|driver|helper|attendant|apprentices?|tradesman|agniveer|gds|gramin dak|safai|sweeper|watchman|cook|anganwadi|asha|home guard|fireman|forest guard|havaldar)\b", re.I)
+          NEWJOB = re.compile(r"recruitment|notification|vacanc|apply", re.I)
+          BAD = re.compile(r"syllabus|question paper|result|admit card|answer key|cut[- ]?off|exam date|test date|exam pattern|selection process|salary|eligibility|merit list|score ?card|interview (list|schedule)|hall ticket|mock test", re.I)
+          STATES = ["Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal","Delhi","Jammu and Kashmir","Ladakh","Puducherry","Chandigarh"]
+          MONTHS = {m: i + 1 for i, m in enumerate(["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"])}
+
+          def get(url):
+              req = urllib.request.Request(url, headers={"User-Agent": "10Vijunction job reader (+https://10vijunction.github.io)"})
+              return urllib.request.urlopen(req, timeout=45).read()
+
+          def clean(x, n=120):
+              x = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", x or ""))).strip()
+              return x if len(x) <= n else x[:n].rsplit(" ", 1)[0].rstrip(",;:- ") + "..."
+
+          def day(x):
+              x = re.sub(r"(\d)(st|nd|rd|th)\b", r"\1", x or "")
+              m = re.search(r"\b(\d{1,2})[-./ ]+([A-Za-z]{3})[a-z]*[-., ]+(\d{4})\b", x)
+              try:
+                  if m and m[2].lower() in MONTHS:
+                      return dt.date(int(m[3]), MONTHS[m[2].lower()], int(m[1]))
+                  m = re.search(r"\b(\d{1,2})[-./](\d{1,2})[-./](\d{4})\b", x)
+                  if m:
+                      return dt.date(int(m[3]), int(m[2]), int(m[1]))
+              except ValueError:
+                  pass
+
+          # reads two-column table rows: label -> (text, first link)
+          class Facts(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.rows = {}; self.cells = None; self.cell = None; self.link = ""
+              def handle_starttag(self, tag, a):
+                  if tag == "tr": self.cells, self.link = [], ""
+                  elif tag in ("td", "th") and self.cells is not None: self.cell = []
+                  elif tag == "a" and self.cell is not None and not self.link: self.link = dict(a).get("href") or ""
+              def handle_data(self, d):
+                  if self.cell is not None: self.cell.append(d)
+              def handle_endtag(self, tag):
+                  if tag in ("td", "th") and self.cell is not None and self.cells is not None:
+                      self.cells.append(re.sub(r"\s+", " ", "".join(self.cell)).strip()); self.cell = None
+                  elif tag == "tr" and self.cells is not None:
+                      if len(self.cells) == 2 and self.cells[0]:
+                          self.rows.setdefault(self.cells[0].lower().strip(" :"), (self.cells[1], self.link))
+                      self.cells = None
+
+          def pick(rows, *pats):
+              for p in pats:
+                  for k, v in rows.items():
+                      if re.search(p, k) and v[0]: return v
+              return ("", "")
+
+          # a job goes in the Government list only if every key fact is on the page; otherwise it stays a headline
+          def gov(url):
+              f = Facts(); f.feed(get(url).decode("utf-8", "replace")); R = f.rows
+              qual = pick(R, r"^(educational )?qualification", r"eligibility")[0]
+              if not re.search(TENTH, qual, re.I): return None
+              n = re.search(r"\d[\d,]*", pick(R, r"^(total )?(no\.? of |number of )?(vacanc|posts?$)", r"total (vacanc|posts)")[0])
+              last = day(pick(R, r"last date (to|for) (apply|appl|submit|submission|online appl)", r"(application|apply).*(last|closing|end) date", r"^(last|closing) date$")[0])
+              site, link = pick(R, r"official website")
+              host = re.search(r"([a-z0-9-]+\.)+[a-z]{2,}(/[^\s,;]*)?", link or site, re.I)
+              if not n or not last or last < today or not host or "freejobalert" in host[0].lower(): return None
+              if (last - today).days > 200: return None
+              org, post = pick(R, r"organi[sz]ation|recruiting body|company name|board name")[0], pick(R, r"^(name of (the )?)?posts?( name)?s?$", r"post name")[0]
+              if not org or not post: return None
+              loc = pick(R, r"location|state")[0]
+              st = next((x for x in STATES if x.lower() in (loc + " " + org).lower()), "")
+              if not st: st = "All India" if re.search(r"india", loc, re.I) else "Not stated"
+              age = pick(R, r"^age limit")[0]; a = re.match(r"\D{0,12}(1[4-9]|2[0-5])\b", age)
+              start = day(pick(R, r"(start|opening|begin).*date|date.*(start|begin)")[0])
+              return {"n": n[0], "t": clean(org, 70) + ": " + clean(post, 90), "w": clean(loc, 60) or st, "st": st, "q": clean(qual, 130), "a": clean(age, 50),
+                      "m": int(a[1]) if a else 0, "iti": bool(re.search(r"10th[^,/;]*(\+|with|and|&)\s*iti", qual, re.I)),
+                      "o": start.isoformat() if start and start > today else "", "c": last.isoformat(), "u": "https://" + host[0], "f": url}
+
+          try:
+              old = json.load(open("news.json", encoding="utf-8"))
+          except Exception:
+              old = {}
+          items, jobs, tried = [], {g["f"]: g for g in old.get("gov", []) if g["c"] >= today.isoformat()}, set(old.get("read", []))
+          fresh = 0
+          for it in ET.fromstring(get(FEED)).iter("item"):
+              t, l = clean(it.findtext("title"), 180), (it.findtext("link") or "").strip()
+              if not t or not l.startswith("https://www.freejobalert.com/") or BAD.search(t) or not NEWJOB.search(t): continue
+              if not GOOD.search(t + " " + clean(it.findtext("description"), 2000)): continue
+              try: d = parsedate_to_datetime(it.findtext("pubDate")).astimezone(IST).date()
+              except Exception: d = today
+              items.append({"t": t, "l": l, "d": d.isoformat()})
+              if l not in tried and fresh < 12:
+                  fresh += 1; time.sleep(3)
+                  try:
+                      g = gov(l); tried.add(l)
+                      if g: jobs[l] = g
+                      print("ADDED  " if g else "headline only", t)
+                  except Exception as e:
+                      print("could not read", l, e)
+          seen, news = set(), []
+          for x in sorted(items + old.get("items", []), key=lambda x: x["d"], reverse=True):
+              if x["l"] in seen or (today - dt.date.fromisoformat(x["d"])).days > 21: continue
+              seen.add(x["l"]); news.append(x)
+
+          # private jobs, only when the Adzuna keys are saved in Settings > Secrets
+          pvt, key, aid = old.get("pvt", []), os.environ.get("ADZUNA_APP_KEY"), os.environ.get("ADZUNA_APP_ID")
+          NO = re.compile(r"recovery|gunman|gun man|bouncer|manager|engineer|developer|senior|graduate|mba|b\.?tech|doctor|nurse|ca\b|deposit|registration fee", re.I)
+          if key and aid:
+              got = {}
+              for what in ["10th pass", "office boy", "helper", "delivery boy", "packer", "store assistant", "housekeeping"]:
+                  q = urllib.parse.urlencode({"app_id": aid, "app_key": key, "what_phrase": what, "results_per_page": 12, "max_days_old": 14, "sort_by": "date"})
+                  try:
+                      for a in json.loads(get("https://api.adzuna.com/v1/api/jobs/in/search/1?" + q))["results"]:
+                          area = (a.get("location") or {}).get("area") or []
+                          if NO.search(a.get("title", "")) or not a.get("redirect_url", "").startswith("https://"): continue
+                          got[str(a["id"])] = {"id": str(a["id"]), "t": clean(a["title"], 80), "co": clean((a.get("company") or {}).get("display_name"), 60), "w": clean((a.get("location") or {}).get("display_name"), 60),
+                                               "st": area[1] if len(area) > 1 else "", "d": a["created"][:10], "u": a["redirect_url"]}
+                  except Exception as e:
+                      print("Adzuna search failed for", what, "-", type(e).__name__, getattr(e, "code", ""))   # never print the address: it holds the key
+                  time.sleep(3)
+              if got: pvt = sorted(got.values(), key=lambda a: a["d"], reverse=True)[:40]
+          else:
+              print("Private list skipped: Adzuna keys are not saved yet")
+          pvt = [a for a in pvt if (today - dt.date.fromisoformat(a["d"])).days <= 21]
+
+          json.dump({"updated": today.isoformat(), "items": news[:40], "gov": sorted(jobs.values(), key=lambda g: g["c"])[:80], "pvt": pvt, "read": [x["l"] for x in news if x["l"] in tried]},
+                    open("news.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          print(len(jobs), "government jobs,", len(pvt), "private jobs,", len(news[:40]), "headlines")
+          PY
+          python3 /tmp/update.py
+      - name: Save
+        run: |
+          git config user.name "10Vijunction robot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add news.json
+          git diff --cached --quiet || git commit -m "Daily job update"
+          git pull --rebase --quiet && git push
+          
