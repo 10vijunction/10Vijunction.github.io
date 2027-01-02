@@ -1,6 +1,16 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "items": [
+  {
+   "t": "GKK Recruitment 2027 – Apply Offline for 8 Peon, Zonal Assistant and More Posts",
+   "l": "https://www.freejobalert.com/articles/gkk-recruitment-2027-peon-zonal-assistant-day-care-attendant-3095963",
+   "d": "2027-01-01"
+  },
+  {
+   "t": "ICDS Bharatpur Recruitment 2027 – Apply Offline for 2 Anganwadi Worker, Anganwadi Sahayika Posts",
+   "l": "https://www.freejobalert.com/articles/icds-bharatpur-recruitment-2027-anganwadi-worker-anganwadi-sahayika-3095959",
+   "d": "2027-01-01"
+  },
   {
    "t": "District Programme Officer (ICDS), Mau Anganwadi Sahayika Recruitment 2026 – Apply Online for 200 Posts",
    "l": "https://www.freejobalert.com/articles/district-programme-officer-icds-mau-anganwadi-recruitment-2026-3095937",
@@ -190,16 +200,6 @@
    "t": "Cabinet Secretariat Staff Car Driver Recruitment 2026 – Apply Online",
    "l": "https://www.freejobalert.com/articles/cabinet-secretariat-staff-car-driver-ordinary-grade-recruitment-2026-3094805",
    "d": "2026-12-29"
-  },
-  {
-   "t": "AAU Scientific Helper Recruitment 2026 – Walkin",
-   "l": "https://www.freejobalert.com/articles/aau-scientific-helper-research-functionary-recruitment-2026-3094803",
-   "d": "2026-12-29"
-  },
-  {
-   "t": "IIMC Graduate Apprentice Recruitment 2026 – Apply Online",
-   "l": "https://www.freejobalert.com/articles/iimc-graduate-apprentice-recruitment-2026-apply-online-3094786",
-   "d": "2026-12-29"
   }
  ],
  "gov": [
@@ -246,6 +246,20 @@
    "f": "https://www.freejobalert.com/articles/aps-ahmednagar-recruitment-2026-apply-offline-for-ldc-deo-and-more-posts-3094919"
   },
   {
+   "n": "8",
+   "t": "Grih Kalyan Kendra (HQ) (GKK), New Delhi, Delhi: Nursery Teacher, Day Care Attendant (Nursery), Day Care Teacher for Creche and 5 more",
+   "w": "Delhi",
+   "st": "Delhi",
+   "q": "8th passed (Day Care Attendants), 10th pass (Caretakers, Peon), 12th passed (Day Care Teacher for Creche), Senior Secondary...",
+   "a": "Varies by post - see the table below",
+   "m": 0,
+   "iti": false,
+   "o": "",
+   "c": "2027-01-20",
+   "u": "https://www.dopt.gov.in",
+   "f": "https://www.freejobalert.com/articles/gkk-recruitment-2027-peon-zonal-assistant-day-care-attendant-3095963"
+  },
+  {
    "n": "187",
    "t": "Jammu and Kashmir Services Selection Board (JKSSB): Constable (Telecommunication); Constable (Photographer)",
    "w": "UT Cadre posts in J&K Police, Jammu and Kashmir",
@@ -276,6 +290,8 @@
  ],
  "pvt": [],
  "read": [
+  "https://www.freejobalert.com/articles/gkk-recruitment-2027-peon-zonal-assistant-day-care-attendant-3095963",
+  "https://www.freejobalert.com/articles/icds-bharatpur-recruitment-2027-anganwadi-worker-anganwadi-sahayika-3095959",
   "https://www.freejobalert.com/articles/district-programme-officer-icds-mau-anganwadi-recruitment-2026-3095937",
   "https://www.freejobalert.com/articles/becil-recruitment-2027-dental-technician-mortuary-attendant-3095875",
   "https://www.freejobalert.com/articles/aiims-bhopal-office-helper-recruitment-2027-3095847",
@@ -315,9 +331,6 @@
   "https://www.freejobalert.com/articles/iica-recruitment-2026-mts-project-associate-3094807",
   "https://www.freejobalert.com/articles/cabinet-secretariat-staff-car-driver-ordinary-grade-recruitment-2026-3094805",
   "https://www.freejobalert.com/articles/aau-scientific-helper-research-functionary-recruitment-2026-3094803",
-  "https://www.freejobalert.com/articles/iimc-graduate-apprentice-recruitment-2026-apply-online-3094786",
-  "https://www.freejobalert.com/articles/mha-staff-car-driver-grade-i-recruitment-2026-3094782",
-  "https://www.freejobalert.com/articles/pau-junior-field-lab-helper-soil-science-recruitment-2026-3094776",
-  "https://www.freejobalert.com/articles/echs-recruitment-2026-peon-clerk-deo-lab-technician-3094759"
+  "https://www.freejobalert.com/articles/iimc-graduate-apprentice-recruitment-2026-apply-online-3094786"
  ]
 }
